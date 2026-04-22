@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fox Marketing Investigation — Muhammad Umair</title>
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', Consolas, monospace; font-size: 14px; }
+
+  /* ── TOP BAR ── */
+  #topbar {
+    background: #161b22; border-bottom: 2px solid #f0883e;
+    padding: 14px 24px; display: flex; align-items: center; gap: 16px;
+    position: sticky; top: 0; z-index: 200;
+  }
+  #topbar h1 { font-size: 17px; color: #f0883e; letter-spacing: 0.5px; }
+  #topbar .badge {
+    background: #b91c1c; color: white; font-size: 11px; padding: 3px 10px;
+    border-radius: 12px; font-weight: bold; letter-spacing: 1px;
+  }
+  #topbar .sub { font-size: 11px; color: #8b949e; margin-left: auto; }
+
+  /* ── TABS ── */
+  #tabs {
+    display: flex; background: #161b22; border-bottom: 1px solid #30363d;
+    overflow-x: auto; gap: 2px; padding: 0 16px;
+  }
+  .tab {
+    padding: 10px 18px; cursor: pointer; font-size: 13px; white-space: nowrap;
+    color: #8b949e; border-bottom: 2px solid transparent; transition: all 0.15s;
+  }
+  .tab:hover { color: #c9d1d9; }
+  .tab.active { color: #f0883e; border-bottom-color: #f0883e; }
+
+  /* ── PANELS ── */
+  .panel { display: none; padding: 24px; max-width: 1400px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* ── COMPONENTS ── */
+  .card {
+    background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+    padding: 20px; margin-bottom: 20px;
+  }
+  .card h2 { color: #f0883e; font-size: 15px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid #30363d; }
+  .card h3 { color: #58a6ff; font-size: 13px; margin: 14px 0 8px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #21262d; color: #f0883e; text-align: left; padding: 8px 12px; }
+  td { padding: 7px 12px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  tr:hover td { background: #1c2128; }
+  td:first-child { color: #8b949e; white-space: nowrap; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+  @media (max-width: 800px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  pre {
+    background: #0d1117; border: 1px solid #30363d; border-radius: 6px;
+    padding: 16px; overflow-x: auto; font-size: 12px; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-word; color: #c9d1d9;
+  }
+
+  .copy-btn {
+    background: #21262d; color: #8b949e; border: 1px solid #30363d;
+    padding: 4px 12px; border-radius: 5px; cursor: pointer; font-size: 11px;
+    float: right; transition: all 0.15s;
+  }
+  .copy-btn:hover { background: #f0883e; color: white; border-color: #f0883e; }
+
+  .tag {
+    display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    margin: 2px; font-weight: 600;
+  }
+  .tag-red    { background: #7f1d1d; color: #fca5a5; }
+  .tag-orange { background: #92400e; color: #fcd34d; }
+  .tag-green  { background: #14532d; color: #86efac; }
+  .tag-blue   { background: #1e3a5f; color: #93c5fd; }
+  .tag-purple { background: #312e81; color: #c4b5fd; }
+
+  .alert {
+    border-left: 4px solid #b91c1c; background: #1c1014;
+    padding: 14px 16px; border-radius: 0 6px 6px 0; margin-bottom: 16px;
+  }
+  .alert-title { color: #f87171; font-weight: bold; font-size: 13px; margin-bottom: 6px; }
+
+  .timeline-item {
+    display: flex; gap: 16px; margin-bottom: 12px; align-items: flex-start;
+  }
+  .tl-date { color: #f0883e; font-size: 11px; white-space: nowrap; min-width: 90px; font-weight: 600; }
+  .tl-text { color: #c9d1d9; font-size: 13px; line-height: 1.5; }
+  .tl-dot { width: 8px; height: 8px; border-radius: 50%; background: #f0883e; margin-top: 4px; flex-shrink: 0; }
+
+  .evidence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .evidence-item {
+    background: #21262d; border: 1px solid #30363d; border-radius: 6px;
+    padding: 10px; text-align: center; font-size: 11px; color: #8b949e;
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .evidence-item:hover { border-color: #f0883e; color: #c9d1d9; }
+  .evidence-item .icon { font-size: 28px; margin-bottom: 6px; }
+
+  #network-container { width: 100%; height: 70vh; background: #0d1117; border-radius: 8px; border: 1px solid #30363d; }
+  #legend-box {
+    position: absolute; bottom: 40px; right: 40px; background: #161b22;
+    border: 1px solid #30363d; padding: 14px; border-radius: 8px; font-size: 11px; z-index: 50;
+  }
+  .leg { display: flex; align-items: center; margin: 4px 0; }
+  .dot { width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; flex-shrink: 0; }
+
+  .abuse-section { margin-bottom: 28px; }
+  .abuse-header {
+    background: #21262d; color: #f0883e; padding: 10px 14px; border-radius: 6px 6px 0 0;
+    font-weight: bold; font-size: 13px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .abuse-header .to { font-size: 11px; color: #8b949e; font-weight: normal; }
+  .abuse-body { border: 1px solid #30363d; border-top: none; border-radius: 0 0 6px 6px; }
+  .abuse-body pre { border: none; border-radius: 0 0 6px 6px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 14px; text-align: center; }
+  .stat .num { font-size: 28px; font-weight: bold; color: #f0883e; }
+  .stat .lbl { font-size: 11px; color: #8b949e; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <h1>🦊 Fox Marketing Investigation</h1>
+  <span class="badge">OPERATOR IDENTIFIED</span>
+  <span class="sub">Muhammad Umair · myteka · Updated 2026-04-22 · OSINT Only</span>
+</div>
+
+<div id="tabs">
+  <div class="tab active" onclick="showTab('overview')">Overview</div>
+  <div class="tab" onclick="showTab('network')">Network Graph</div>
+  <div class="tab" onclick="showTab('timeline')">Timeline</div>
+  <div class="tab" onclick="showTab('evidence')">Evidence</div>
+  <div class="tab" onclick="showTab('reports')">Reports</div>
+  <div class="tab" onclick="showTab('abuse')">Abuse Templates</div>
+  <div class="tab" onclick="showTab('maltego')">Maltego CSV</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ OVERVIEW -->
+<div id="panel-overview" class="panel active">
+
+  <div class="alert">
+    <div class="alert-title">⚠ ACTIVE INVESTIGATION — OPERATOR CONFIRMED</div>
+    A Pakistan-based operation identified as <strong>Fox Marketing</strong> (operating under
+    <strong>Muhammad Umair</strong>, username <code>myteka</code>) has been collecting US consumer
+    insurance leads through fraudulent means since at least 2013. A buyer of these stolen leads used
+    victim PII to access US life insurance accounts (Americo) without authorization on April 20, 2026.
+    Operator real name confirmed April 21, 2026 via privatesever.com WHOIS (two independent sources).
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="num">2013</div><div class="lbl">Operation Start</div></div>
+    <div class="stat"><div class="num">13+</div><div class="lbl">Operator Domains</div></div>
+    <div class="stat"><div class="num">1,000+</div><div class="lbl">Hosting Customers</div></div>
+    <div class="stat"><div class="num">8</div><div class="lbl">WorldStream NL IPs</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">Morocco Actors</div></div>
+    <div class="stat"><div class="num">4/20/26</div><div class="lbl">Americo Breach</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Identified Operator</h2>
+      <table>
+        <tr><td>Real Name</td><td><strong style="color:#f87171">Muhammad Umair</strong></td></tr>
+        <tr><td>Username</td><td><code>myteka</code> — Facebook, Instagram, Telegram, Reddit, WordPress</td></tr>
+        <tr><td>Address (WHOIS)</td><td>Office #107, Sajjad Center, H3 Block, Johar Town, Lahore, Punjab 54000, PK</td></tr>
+        <tr><td>Address (Business)</td><td>PL-20 Siddiq Trade Center, Gulberg III, Lahore, PK</td></tr>
+        <tr><td>Address (LinkedIn/FB)</td><td>Sector 15-A/5 Buffer Zone, Karachi, Sindh 75950, PK</td></tr>
+        <tr><td>Phone (Landline)</td><td>+92 42 35781666</td></tr>
+        <tr><td>Phone (Cell 1)</td><td>+92 312 4188424</td></tr>
+        <tr><td>Phone (Cell 2)</td><td>+92 336 4475528 <span class="tag tag-red">SHARED with winshosting.pk</span></td></tr>
+        <tr><td>Phone (Cell 3)</td><td>+92 313 8884422 <span class="tag tag-orange">from WHOIS</span></td></tr>
+        <tr><td>Email (Primary)</td><td>info@foxmarketing.cc</td></tr>
+        <tr><td>Email (WHOIS)</td><td>verify@privatesever.com</td></tr>
+        <tr><td>Email (Infra)</td><td>sales@privatesever.com</td></tr>
+        <tr><td>Parent Company</td><td>FM Service (Karachi)</td></tr>
+        <tr><td>Confirmed Via</td><td>privatesever.com WHOIS — viewdns.info + whois.com (independent)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Criminal Network</h2>
+      <pre>Muhammad Umair (myteka)
+├── foxmarketing.cc          ← ACTIVE fraud front
+│   └── GoDaddy / OVH 51.79.230.235
+├── bestusaleads.com         ← legacy stolen-lead sales
+│   └── OVH 51.161.209.19
+├── pvtdomain.com            ← Pakistan hosting reseller
+│   └── OrderBox slug 'pvt'
+├── privatesever.com         ← nameserver infrastructure
+│   ├── ns9/ns10 → foxmarketing, pvtdomain, bestusaleads
+│   └── ns19/ns20 → winshosting.pk, mojaz.org
+├── infiniteetech.com        ← IT company (footer credit)
+├── winshosting.pk           ← CONFIRMED same operator
+│   └── shared +92 336 4475528
+├── FM Service               ← parent company (LinkedIn)
+└── Global hosting empire
+    ├── islamabadwebhosting.com / webhostinglahore.com
+    ├── ksahosting.com / hostinaustralia.com
+    ├── argentinavpsserver.com / egyptvpsserver.com
+    └── pkniccard.pk ← identity card services (!)</pre>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Key Evidence Links</h2>
+      <h3>Phone Number Crosslink (Critical)</h3>
+      <p style="font-size:13px;line-height:1.6;color:#c9d1d9">
+        <code>+92 336 4475528</code> appears on both pvtdomain.com contact page AND winshosting.pk live
+        website — definitively linking both to the same operator.
+      </p>
+      <h3>WHOIS Identity Confirmation</h3>
+      <p style="font-size:13px;line-height:1.6;color:#c9d1d9">
+        privatesever.com was registered without WHOIS privacy (Spaceship.com). Both viewdns.info and
+        whois.com independently confirmed: <strong>Muhammad Umair</strong>, Office #107 Sajjad Center,
+        H3 Block Johar Town Lahore 54000, +92.3138884422, verify@privatesever.com.
+      </p>
+      <h3>Infostealer Cluster Confirmation</h3>
+      <p style="font-size:13px;line-height:1.6;color:#c9d1d9">
+        April 2026 Saudi Arabia infostealer device (5.244.65.199) browsed domain lists containing
+        pvtdomain.com, privatesever.com, AND winshosting.pk — all in the same campaign. Confirms single operator.
+      </p>
+      <h3>April 2026 Insurance Fraud Event</h3>
+      <p style="font-size:13px;line-height:1.6;color:#c9d1d9">
+        IP <code>107.200.147.244</code> (AT&amp;T residential, Troy MI 48085) accessed a victim's Americo
+        life insurance account (account.americoagent.com) on April 20, 2026. Credentials originated from the
+        Fox Marketing lead theft pipeline.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Server Infrastructure</h2>
+      <h3>OVHcloud</h3>
+      <table>
+        <tr><td>51.79.230.235</td><td>France — foxmarketing.cc / cPanel</td></tr>
+        <tr><td>51.161.209.19</td><td>Canada — bestusaleads.com / pvtdomain.com</td></tr>
+      </table>
+      <h3>WorldStream NL (hosting empire)</h3>
+      <table>
+        <tr><td>89.38.98.88</td><td>ns9/da/da1/da2 nameservers</td></tr>
+        <tr><td>185.177.125.110</td><td>ns19/ns20 + mm1/mm2 mail</td></tr>
+        <tr><td>45.14.135.55</td><td>ns21/ns22 + wp.privatesever.com</td></tr>
+        <tr><td>89.39.104.95</td><td>ns5/ns7.privatesever.com</td></tr>
+        <tr><td>89.39.104.97</td><td>ns6/ns8.privatesever.com</td></tr>
+        <tr><td>89.39.104.94</td><td>win.privatesever.com</td></tr>
+        <tr><td>51.68.204.165</td><td>ns21/ns22 secondary</td></tr>
+        <tr><td>144.217.76.53</td><td>OVHcloud — ns9/ns10 + cp.pvtdomain.com</td></tr>
+      </table>
+      <h3>Abuse Contacts</h3>
+      <table>
+        <tr><td>OVHcloud</td><td>noc@ovh.net</td></tr>
+        <tr><td>WorldStream NL</td><td>abuse@worldstream.nl</td></tr>
+        <tr><td>GoDaddy</td><td>abuse@godaddy.com</td></tr>
+        <tr><td>Spaceship.com</td><td>abuse@spaceship.com</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Morocco Credential Traffickers</h2>
+    <table>
+      <tr>
+        <th>IP</th><th>Location</th><th>ISP</th><th>Connection</th>
+      </tr>
+      <tr>
+        <td>41.248.145.181</td><td>Rabat [n7]</td><td>Maroc Telecom / IAM residential</td>
+        <td>Has winshosting.com credentials</td>
+      </tr>
+      <tr>
+        <td>41.248.133.202</td><td>Tangier [n5]</td><td>Maroc Telecom / IAM residential</td>
+        <td>Telegram credential bundle with leaddev29@gmail.com — own device also compromised</td>
+      </tr>
+      <tr>
+        <td>105.159.229.221</td><td>Casablanca</td><td>Maroc Telecom / IAM residential</td>
+        <td>Has americoagent.com credentials</td>
+      </tr>
+    </table>
+  </div>
+
+</div><!-- /overview -->
+
+<!-- ══════════════════════════════════════════════════════════════ NETWORK GRAPH -->
+<div id="panel-network" class="panel">
+  <div class="card" style="position:relative">
+    <h2>Interactive Network Graph &nbsp;<span style="font-size:11px;font-weight:normal;color:#8b949e">Drag nodes · Scroll to zoom · Click to highlight</span></h2>
+    <div id="network-container"></div>
+    <div id="legend-box">
+      <b style="color:#f0883e">Legend</b><br>
+      <div class="leg"><div class="dot" style="background:#b91c1c"></div>Identified Suspect</div>
+      <div class="leg"><div class="dot" style="background:#7f1d1d"></div>Fraud Websites</div>
+      <div class="leg"><div class="dot" style="background:#92400e"></div>Operator Companies</div>
+      <div class="leg"><div class="dot" style="background:#166534"></div>Physical Identity</div>
+      <div class="leg"><div class="dot" style="background:#1e3a5f"></div>Servers / IPs</div>
+      <div class="leg"><div class="dot" style="background:#1d3557"></div>Nameservers</div>
+      <div class="leg"><div class="dot" style="background:#312e81"></div>Email Addresses</div>
+      <div class="leg"><div class="dot" style="background:#4c1d95"></div>Social / Username</div>
+      <div class="leg"><div class="dot" style="background:#134e4a"></div>Infostealer Devices</div>
+      <div class="leg"><div class="dot" style="background:#365314"></div>Morocco Cluster</div>
+      <div class="leg"><div class="dot" style="background:#7c2d12"></div>Troy MI Actor</div>
+      <div class="leg"><div class="dot" style="background:#1c2e1c"></div>Hosting Empire</div>
+      <div class="leg"><div class="dot" style="background:#374151"></div>Third Parties</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ TIMELINE -->
+<div id="panel-timeline" class="panel">
+  <div class="card">
+    <h2>Investigation Timeline</h2>
+    <div class="timeline-item"><div class="tl-date">~2013</div><div class="tl-dot"></div><div class="tl-text">bestusaleads.com registered — lead theft operation begins</div></div>
+    <div class="timeline-item"><div class="tl-date">2014-08-28</div><div class="tl-dot"></div><div class="tl-text">privatesever.com registered by Muhammad Umair (Spaceship.com)</div></div>
+    <div class="timeline-item"><div class="tl-date">2018</div><div class="tl-dot"></div><div class="tl-text">Fox Marketing LLC founded (LinkedIn) — Karachi subsidiary of FM Service</div></div>
+    <div class="timeline-item"><div class="tl-date">2021</div><div class="tl-dot"></div><div class="tl-text">Epik.com breach — sales@privatesever.com appears in registrar records</div></div>
+    <div class="timeline-item"><div class="tl-date">2022</div><div class="tl-dot"></div><div class="tl-text">Victim's credentials stolen in Nigeria/UAE infostealer campaigns</div></div>
+    <div class="timeline-item"><div class="tl-date">2024-08</div><div class="tl-dot"></div><div class="tl-text">foxmarketing.cc domain registered (GoDaddy)</div></div>
+    <div class="timeline-item"><div class="tl-date">2025</div><div class="tl-dot"></div><div class="tl-text">Victim's credentials appear in Colombian IP autofill theft</div></div>
+    <div class="timeline-item"><div class="tl-date">2026-04-11</div><div class="tl-dot"></div><div class="tl-text">Initial Fox Marketing dossier compiled</div></div>
+    <div class="timeline-item"><div class="tl-date">2026-04-20</div><div class="tl-dot"></div><div class="tl-text"><strong style="color:#f87171">Troy MI actor (107.200.147.244) accesses victim's Americo account — unauthorized login</strong></div></div>
+    <div class="timeline-item"><div class="tl-date">2026-04-21</div><div class="tl-dot"></div><div class="tl-text"><strong style="color:#4ade80">Muhammad Umair CONFIRMED as operator via privatesever.com WHOIS (two independent sources)</strong></div></div>
+    <div class="timeline-item"><div class="tl-date">2026-04-21</div><div class="tl-dot"></div><div class="tl-text">IntelX Stage 4 complete — winshosting.pk + Morocco cluster confirmed</div></div>
+    <div class="timeline-item"><div class="tl-date">2026-04-22</div><div class="tl-dot"></div><div class="tl-text">Stage 5: Global hosting empire discovered — 1,000+ customer domains, 15+ hosting brands, WorldStream NL infrastructure mapped</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Stage 6 Pending (IntelX credits reset 2026-04-24)</h2>
+    <table>
+      <tr><th>Target</th><th>Objective</th></tr>
+      <tr><td>worldstream.nl IP ranges</td><td>More operator-owned infrastructure</td></tr>
+      <tr><td>pkniccard.pk contact email</td><td>Identity document services on fraud operator's servers</td></tr>
+      <tr><td>leaddev29 (deeper)</td><td>Morocco actor pivot — own device was compromised</td></tr>
+      <tr><td>203.81.89.135 (Myanmar)</td><td>Other operator domains browsed</td></tr>
+      <tr><td>israelvpsserver.com / southkoreavpsserver.com</td><td>Remaining hosting brands</td></tr>
+      <tr><td>WorldStream NL abuse</td><td>abuse@worldstream.nl — IPs 89.38.98.88, 185.177.125.110, 45.14.135.55, 89.39.104.95/97/94</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ EVIDENCE -->
+<div id="panel-evidence" class="panel">
+  <div class="card">
+    <h2>Screenshots (25 files)</h2>
+    <div class="evidence-grid" id="screenshots-grid"></div>
+  </div>
+  <div class="card">
+    <h2>IntelX Search Results (JSON)</h2>
+    <div class="evidence-grid" id="intelx-grid"></div>
+  </div>
+  <div class="card">
+    <h2>Raw Data Files</h2>
+    <div class="evidence-grid" id="rawdata-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ REPORTS -->
+<div id="panel-reports" class="panel">
+  <div class="card">
+    <h2>Master Investigation Report</h2>
+    <p style="color:#8b949e;font-size:12px;margin-bottom:12px">
+      Full chronological dossier — see <code>reports/MASTER_INVESTIGATION_REPORT.txt</code>
+    </p>
+    <a href="reports/MASTER_INVESTIGATION_REPORT.txt" target="_blank"
+       style="display:inline-block;background:#21262d;color:#58a6ff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:13px;margin-bottom:12px">
+      📄 Open Full Report
+    </a>
+    <a href="reports/INVESTIGATION_OUTLINE.txt" target="_blank"
+       style="display:inline-block;background:#21262d;color:#58a6ff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:13px;margin-bottom:12px;margin-left:8px">
+      📋 Investigation Outline
+    </a>
+  </div>
+
+  <div class="card">
+    <h2>Methodology</h2>
+    <p style="font-size:13px;line-height:1.7;color:#c9d1d9">
+      All investigation conducted using open-source intelligence (OSINT) only:<br>
+      DNS enumeration · WHOIS/RDAP · IntelligenceX breach intelligence (free tier) ·
+      Holehe email-to-platform checker · CriminalIP threat scoring ·
+      theHarvester · subfinder · httpx · Wayback Machine historical snapshots ·
+      Public social media profiles · HackerTarget reverse NS API ·
+      viewdns.info WHOIS history<br><br>
+      <strong style="color:#4ade80">No unauthorized access, hacking, or illegal activity was performed.</strong>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ ABUSE TEMPLATES -->
+<div id="panel-abuse" class="panel">
+  <div class="card" style="margin-bottom:8px">
+    <h2>Ready-to-Send Abuse Reports</h2>
+    <p style="font-size:12px;color:#8b949e">Click "Copy" on any report, paste directly into email. Remove victim email address (zil9090@...) from public submissions.</p>
+  </div>
+
+  <div class="abuse-section">
+    <div class="abuse-header">
+      Report 1 — FBI IC3
+      <span class="to">URL: https://www.ic3.gov · Category: Internet Crime / Identity Theft / Fraud</span>
+      <button class="copy-btn" onclick="copyText('abuse1')">Copy</button>
+    </div>
+    <div class="abuse-body"><pre id="abuse1">Subject: Internet Crime Report — Fox Marketing Lead Theft Network / Muhammad Umair
+
+A Pakistan-based operation run by Muhammad Umair ("myteka") operating as
+"Fox Marketing" (foxmarketing.cc, bestusaleads.com) has been collecting US consumer
+insurance leads through fraudulent means since at least 2013 and reselling them.
+
+A buyer of these leads (AT&T residential IP 107.200.147.244, Troy MI 48085) used
+the stolen PII to access a victim's Americo life insurance account
+(account.americoagent.com) on April 20, 2026.
+
+SUSPECT:
+  Name     : Muhammad Umair
+  Username : myteka
+  Phones   : +92 42 35781666 / +92 312 4188424 / +92 336 4475528 / +92 313 8884422
+  Emails   : info@foxmarketing.cc / verify@privatesever.com
+  Addresses:
+    Office #107, Sajjad Center, H3 Block, Johar Town, Lahore, Punjab 54000, PK
+    PL-20 Siddiq Trade Center, Gulberg III, Lahore, PK
+    Sector 15-A/5 Buffer Zone, Karachi, Sindh 75950, PK
+
+CRIMINAL DOMAINS: foxmarketing.cc / bestusaleads.com / pvtdomain.com /
+                  privatesever.com / winshosting.pk / infiniteetech.com
+SERVERS (OVH):    51.79.230.235 / 51.161.209.19
+
+UNAUTHORIZED ACCESS EVENT:
+  IP          : 107.200.147.244 (AT&T residential, Troy MI 48085)
+  Date        : April 20, 2026
+  Target site : account.americoagent.com (Americo life insurance)
+  Method      : Credentials stolen via Fox Marketing lead theft pipeline</pre></div>
+  </div>
+
+  <div class="abuse-section">
+    <div class="abuse-header">
+      Report 2 — OVHcloud
+      <span class="to">TO: noc@ovh.net</span>
+      <button class="copy-btn" onclick="copyText('abuse2')">Copy</button>
+    </div>
+    <div class="abuse-body"><pre id="abuse2">TO: noc@ovh.net
+Subject: Fraud / Identity Theft Operation — IPs 51.79.230.235, 51.161.209.19
+
+Please investigate and suspend the following OVH-hosted IPs used in a US
+consumer lead theft and insurance fraud operation:
+
+  51.79.230.235 — foxmarketing.cc (active fraud front, GoDaddy registrar)
+  51.161.209.19 — bestusaleads.com (stolen lead sales), pvtdomain.com (hosting reseller)
+
+Operator: Muhammad Umair
+Phone: +92 313 8884422
+Email: verify@privatesever.com
+Address: Office #107, Sajjad Center, H3 Block, Johar Town, Lahore 54000, PK
+
+This operation has been collecting US consumer insurance PII since 2013 and
+selling it. Stolen credentials were used for unauthorized access to a US life
+insurance account (americoagent.com) on April 20, 2026.</pre></div>
+  </div>
+
+  <div class="abuse-section">
+    <div class="abuse-header">
+      Report 3 — GoDaddy
+      <span class="to">TO: abuse@godaddy.com</span>
+      <button class="copy-btn" onclick="copyText('abuse3')">Copy</button>
+    </div>
+    <div class="abuse-body"><pre id="abuse3">TO: abuse@godaddy.com
+Subject: Fraud Domain — foxmarketing.cc
+
+foxmarketing.cc is operated by Muhammad Umair (info@foxmarketing.cc,
++92 336 4475528) and used to collect and sell stolen US consumer insurance
+leads (PII including SSN, DOB, contact info).
+
+Registrant: Muhammad Umair / Fox Marketing
+Server: 51.79.230.235 (OVHcloud France)
+
+Requesting immediate domain suspension. Stolen credentials from this operation
+were used for unauthorized access to a US life insurance account on April 20, 2026.</pre></div>
+  </div>
+
+  <div class="abuse-section">
+    <div class="abuse-header">
+      Report 4 — Spaceship.com
+      <span class="to">TO: abuse@spaceship.com</span>
+      <button class="copy-btn" onclick="copyText('abuse4')">Copy</button>
+    </div>
+    <div class="abuse-body"><pre id="abuse4">TO: abuse@spaceship.com
+Subject: Domain Used in Fraud Operation — privatesever.com
+
+privatesever.com (registrant: Muhammad Umair, verify@privatesever.com,
++92 313 8884422, Office #107 Sajjad Center H3 Block Johar Town Lahore 54000 PK)
+is the nameserver infrastructure core of a US insurance lead theft operation.
+
+This domain provides nameserver services for:
+  - bestusaleads.com (stolen lead sales site, active since 2013)
+  - foxmarketing.cc  (active fraud front)
+  - pvtdomain.com    (Pakistan hosting reseller)
+
+Requesting investigation and appropriate action against this account.</pre></div>
+  </div>
+
+  <div class="abuse-section">
+    <div class="abuse-header">
+      Report 5 — Pakistan FIA Cybercrime Wing
+      <span class="to">URL: https://fia.gov.pk/cybercrime</span>
+      <button class="copy-btn" onclick="copyText('abuse5')">Copy</button>
+    </div>
+    <div class="abuse-body"><pre id="abuse5">TO: Pakistan Federal Investigation Agency — Cybercrime Wing
+URL: https://complaint.fia.gov.pk
+Subject: Pakistan National Operating Cyber Fraud Against US Consumers
+
+Muhammad Umair, operating as "Fox Marketing" from Lahore, Pakistan, is running
+a business that fraudulently obtains US consumer insurance leads and sells them.
+This causes direct financial and identity harm to US citizens.
+
+Known addresses:
+  1. Office #107, Sajjad Center, H3 Block, Johar Town, Lahore, Punjab 54000
+  2. PL-20 Siddiq Trade Center, Gulberg III, Lahore
+  3. Sector 15-A/5 Buffer Zone, Karachi
+
+Contact details:
+  +92 313 8884422 / +92 336 4475528 / +92 312 4188424 / +92 42 35781666
+  info@foxmarketing.cc / verify@privatesever.com
+
+Websites: foxmarketing.cc / bestusaleads.com / pvtdomain.com / privatesever.com</pre></div>
+  </div>
+
+  <div class="abuse-section">
+    <div class="abuse-header">
+      Report 6 — AT&amp;T Preservation Letter
+      <span class="to">TO: abuse@att.net</span>
+      <button class="copy-btn" onclick="copyText('abuse6')">Copy</button>
+    </div>
+    <div class="abuse-body"><pre id="abuse6">TO: abuse@att.net (legal process: att.com/subpoena)
+Subject: Evidence Preservation Request — IP 107.200.147.244
+
+Please preserve all subscriber records and connection logs for:
+  IP Address : 107.200.147.244
+  Date/Time  : Monday, April 20, 2026 (approximate time of Americo login)
+  Context    : This IP was used for unauthorized access to a US consumer's
+               life insurance account at Americo (americoagent.com)
+
+Records to preserve: subscriber name, billing address, account number,
+connection logs for April 20-21, 2026.
+
+Note: Formal legal process (civil subpoena or 18 U.S.C. § 2703 order) will
+follow. This letter requests preservation only.
+
+Address for service: [your attorney / your address]</pre></div>
+  </div>
+
+  <div class="abuse-section">
+    <div class="abuse-header">
+      Report 7 — Americo Fraud Team
+      <span class="to">Contact via americoagent.com</span>
+      <button class="copy-btn" onclick="copyText('abuse7')">Copy</button>
+    </div>
+    <div class="abuse-body"><pre id="abuse7">TO: Americo Security / Fraud Team (contact via americoagent.com)
+Subject: Unauthorized Account Access — April 20, 2026
+
+We are reporting unauthorized access to a life insurance account via
+americoagent.com on April 20, 2026.
+
+Unauthorized access IP: 107.200.147.244 (AT&T residential, Troy MI 48085 USA)
+Date: April 20, 2026
+Browser/OS: Windows 11 / Chrome
+
+Requests:
+1. Pull ALL accounts accessed from IP 107.200.147.244 — how many victims?
+2. Were any accounts REGISTERED from this IP? (would provide actor's own email)
+3. Any email/name associated with this IP in your system
+4. Confirm unauthorized login on April 20, 2026
+
+Credentials for this account originated from the Fox Marketing lead theft
+pipeline (foxmarketing.cc / bestusaleads.com), operated by Muhammad Umair,
+Lahore, Pakistan.</pre></div>
+  </div>
+
+  <div class="abuse-section">
+    <div class="abuse-header">
+      WorldStream NL — Hosting Empire
+      <span class="to">TO: abuse@worldstream.nl</span>
+      <button class="copy-btn" onclick="copyText('abuse8')">Copy</button>
+    </div>
+    <div class="abuse-body"><pre id="abuse8">TO: abuse@worldstream.nl
+Subject: Fraud Infrastructure — Multiple IPs
+
+The following WorldStream NL IPs host infrastructure for Muhammad Umair,
+a Pakistan-based operator running a US consumer lead theft fraud operation:
+
+  89.38.98.88    — privatesever.com nameservers (ns9/da/da1/da100/da200)
+  185.177.125.110 — ns19/ns20.privatesever.com + mm1/mm2 mail servers
+  45.14.135.55   — ns21/ns22.privatesever.com + wp.privatesever.com
+  89.39.104.95   — ns5/ns7.privatesever.com
+  89.39.104.97   — ns6/ns8.privatesever.com
+  89.39.104.94   — win.privatesever.com
+
+Operator: Muhammad Umair, verify@privatesever.com, +92 313 8884422
+Address: Office #107, Sajjad Center, H3 Block, Johar Town, Lahore 54000, PK
+
+This infrastructure provides nameservers for bestusaleads.com (stolen US
+insurance lead sales) and foxmarketing.cc (active fraud front).</pre></div>
+  </div>
+
+</div><!-- /abuse -->
+
+<!-- ═══════════════════════════════════════════════════════════════ MALTEGO -->
+<div id="panel-maltego" class="panel">
+  <div class="card">
+    <h2>Maltego Import</h2>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div>
+        <h3>Import Instructions</h3>
+        <ol style="font-size:13px;line-height:2;color:#c9d1d9;padding-left:20px">
+          <li>Open Maltego → Investigate → <strong>Import Entities from CSV</strong></li>
+          <li>Select <code>maltego/entities.csv</code> from this repo</li>
+          <li>Column 1 "Type" → Entity Type</li>
+          <li>Column 2 "Value" → Value/Name property</li>
+          <li>Column 3 "Notes" → note property</li>
+          <li>Click Import</li>
+          <li>Manually draw edges between related entities</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Entity Types in CSV</h3>
+        <table>
+          <tr><td>Person</td><td>Muhammad Umair</td></tr>
+          <tr><td>Alias</td><td>myteka</td></tr>
+          <tr><td>EmailAddress</td><td>7 addresses</td></tr>
+          <tr><td>PhoneNumber</td><td>6 numbers (incl. 2 US VoIP)</td></tr>
+          <tr><td>Location</td><td>3 physical addresses</td></tr>
+          <tr><td>Website</td><td>25+ domains</td></tr>
+          <tr><td>IPv4Address</td><td>16 IPs</td></tr>
+          <tr><td>NameServer</td><td>4 nameservers</td></tr>
+          <tr><td>Organization</td><td>3 companies</td></tr>
+          <tr><td>SocialAccount</td><td>5 profiles</td></tr>
+        </table>
+      </div>
+    </div>
+    <a href="maltego/entities.csv" target="_blank"
+       style="display:inline-block;background:#21262d;color:#58a6ff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:13px;margin-right:8px">
+      📥 Download entities.csv
+    </a>
+    <a href="maltego/IMPORT_GUIDE.md" target="_blank"
+       style="display:inline-block;background:#21262d;color:#58a6ff;padding:8px 16px;border-radius:6px;text-decoration:none;font-size:13px">
+      📖 Import Guide
+    </a>
+  </div>
+
+  <div class="card">
+    <h2>CSV Preview</h2>
+    <div id="csv-preview"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ SCRIPT -->
+<script>
+// ── Tab switching ────────────────────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+  if (name === 'network' && !window._networkBuilt) buildNetwork();
+  if (name === 'evidence' && !window._evidenceBuilt) buildEvidence();
+  if (name === 'maltego' && !window._maltegoBuilt) buildMaltego();
+}
+
+// ── Copy to clipboard ────────────────────────────────────────────────────────
+function copyText(id) {
+  const txt = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = event.target;
+    btn.textContent = 'Copied!';
+    btn.style.background = '#16a34a';
+    btn.style.color = 'white';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.style.background = ''; btn.style.color = ''; }, 2000);
+  });
+}
+
+// ── Network graph ─────────────────────────────────────────────────────────────
+function buildNetwork() {
+  window._networkBuilt = true;
+
+  var C = {
+    suspect:  '#b91c1c',
+    identity: '#166534',
+    fraud:    '#7f1d1d',
+    company:  '#92400e',
+    server:   '#1e3a5f',
+    ns:       '#1d3557',
+    email:    '#312e81',
+    social:   '#4c1d95',
+    info:     '#134e4a',
+    morocco:  '#365314',
+    troy:     '#7c2d12',
+    americo:  '#431407',
+    hosting:  '#1c2e1c',
+    third:    '#374151',
+  };
+
+  function n(id, label, cat, extra) {
+    return Object.assign({id:id, label:label, color:{background:C[cat],border:'#555'},
+      font:{color:'white',size:10}, shape:'box', margin:6}, extra||{});
+  }
+  function e(from, to, lbl) {
+    return {from:from, to:to, label:lbl||'', arrows:'to',
+      color:{color:'#444c56'}, font:{color:'#8b949e',size:8}};
+  }
+
+  var nodes = new vis.DataSet([
+    n(0,  '★ MUHAMMAD UMAIR ★\nmyteka\nConfirmed 2026-04-21', 'suspect', {font:{size:13,color:'white'},margin:10}),
+    n(1,  'Office #107 Sajjad Center\nJohar Town, Lahore 54000 PK\n(WHOIS)', 'identity'),
+    n(2,  'PL-20 Siddiq Trade Center\nGulberg III, Lahore PK\n(Business)', 'identity'),
+    n(3,  'Sector 15-A/5 Buffer Zone\nKarachi 75950 PK\n(LinkedIn/FB)', 'identity'),
+    n(4,  '+92 42 35781666\nLandline, Lahore', 'identity'),
+    n(5,  '+92 312 4188424\nCell 1', 'identity'),
+    n(6,  '+92 336 4475528\nCell 2\n★ SHARED with winshosting.pk ★', 'identity'),
+    n(7,  '+92 313 8884422\nCell 3 — from WHOIS', 'identity'),
+    n(8,  'foxmarketing.cc\nACTIVE fraud front\nGoDaddy / 2024–present', 'fraud'),
+    n(9,  'bestusaleads.com\nStolen lead sales\n2013–present', 'fraud'),
+    n(10, 'pvtdomain.com\nPakistan hosting reseller\nOrderBox slug "pvt"', 'company'),
+    n(11, 'privatesever.com\nNameserver infrastructure\nReg: 2014-08-28 Spaceship.com', 'company'),
+    n(12, 'infiniteetech.com\nIT company\nfooter credit on foxmarketing.cc', 'company'),
+    n(13, 'winshosting.pk\nwinshosting.com\nShared phone confirmed', 'company'),
+    n(14, 'FM Service\nParent Company\nKarachi (LinkedIn)', 'company'),
+    n(15, '51.79.230.235\nOVHcloud France\nfoxmarketing.cc / cPanel', 'server'),
+    n(16, '51.161.209.19\nOVHcloud Canada\nbestusaleads / pvtdomain', 'server'),
+    n(17, 'ns9/ns10.privatesever.com\n→ foxmarketing, pvtdomain\nbestusaleads, infiniteetech', 'ns'),
+    n(18, 'ns19/ns20.privatesever.com\n→ winshosting.pk\nmojaz.org', 'ns'),
+    n(19, 'info@foxmarketing.cc\ncareers@foxmarketing.cc', 'email'),
+    n(20, 'verify@privatesever.com\nsales@privatesever.com\n(WHOIS contact)', 'email'),
+    n(21, 'info@bestusaleads.com\nhr@bestusaleads.com', 'email'),
+    n(22, 'facebook.com/myteka\ninstagram.com/myteka\nt.me/myteka (ACTIVE)', 'social'),
+    n(23, 'gravatar.com/winshost\n→ winshosting identity', 'social'),
+    n(24, 'linkedin.com/company/foxxmarketing\nFounded 2018, Karachi', 'social'),
+    n(25, '5.244.65.199\nSaudi Arabia infostealer\nSlow-dom: ALL operator domains', 'info'),
+    n(26, '182.188.88.225\nPakistan "bigmoney"\nbrowsed infiniteetech.com', 'info'),
+    n(27, '41.248.145.181\nMorocco Rabat [n7]\nhas winshosting.com creds', 'morocco'),
+    n(28, '41.248.133.202\nMorocco Tangier [n5]\nleaddev29@gmail.com\nown device compromised', 'morocco'),
+    n(29, '105.159.229.221\nMorocco Casablanca\nhas americoagent.com creds', 'morocco'),
+    n(30, '107.200.147.244\nAT&T residential\nTroy MI 48085 USA\nUnauth Americo login\nApril 20 2026', 'troy'),
+    n(31, 'americoagent.com\nAmerico life insurance\nvictim account accessed\nApril 20 2026', 'americo'),
+    n(32, 'islamabadwebhosting.com\nwebhostinglahore.com\npkniccard.pk', 'hosting'),
+    n(33, 'ksahosting.com\nhostinaustralia.com\nhostinturkey.com\nhostingbangla.com', 'hosting'),
+    n(34, 'argentinavpsserver.com\negyptvpsserver.com\nhongkongvpsserver.com\nvpsserveruae.com', 'hosting'),
+    n(35, '89.38.98.88\n185.177.125.110\n45.14.135.55\nWorldStream NL', 'server'),
+    n(36, '89.39.104.95\n89.39.104.97\n89.39.104.94\nWorldStream NL', 'server'),
+    n(37, 'mojaz.org\ncustomer domain', 'third'),
+    n(38, '+1-314-834-4425\n+1-314-763-3511\nUS VoIP front (St. Louis MO)', 'identity'),
+    n(39, '203.81.89.135\nMyanmar device\nbrowsed ns9-hosted domains', 'info'),
+    n(40, '41.207.10.128\nCôte d\'Ivoire\naccessed WorldStream IP', 'info'),
+  ]);
+
+  var edges = new vis.DataSet([
+    e(0,1,'WHOIS addr'), e(0,2,'biz addr'), e(0,3,'LinkedIn addr'),
+    e(0,4,'phone'), e(0,5,'phone'), e(0,6,'phone'), e(0,7,'phone WHOIS'), e(0,38,'US VoIP'),
+    e(0,8,'operates'), e(0,9,'operates'), e(0,10,'operates'), e(0,11,'owns'),
+    e(0,12,'owns'), e(0,13,'operates'), e(0,14,'owner'), e(0,22,'social'), e(0,23,'alias'), e(0,24,'social'),
+    e(0,19,'email'), e(0,20,'email WHOIS'), e(0,21,'email'),
+    e(8,15,'hosted on'), e(9,16,'hosted on'), e(10,16,'hosted on'),
+    e(8,17,'nameserver'), e(9,17,'nameserver'), e(10,17,'nameserver'), e(12,17,'nameserver'),
+    e(13,18,'nameserver'), e(37,18,'nameserver'),
+    e(11,17,'provides NS'), e(11,18,'provides NS'),
+    e(6,13,'SHARED PHONE\nCRITICAL LINK'),
+    e(25,9,'Slow-dom log'), e(25,10,'Slow-dom log'), e(25,11,'Slow-dom log'), e(25,13,'Slow-dom log'),
+    e(26,12,'browsed'),
+    e(27,13,'has creds'), e(28,28,'own device hacked'),
+    e(29,31,'has creds'),
+    e(30,31,'UNAUTHORIZED\nLOGIN 4/20/2026'),
+    e(28,30,'credential chain'),
+    e(32,35,'WorldStream NS'), e(33,35,'WorldStream NS'), e(34,35,'WorldStream NS'),
+    e(32,36,'WorldStream NS'), e(33,36,'WorldStream NS'),
+    e(17,35,'hosted on'), e(18,35,'hosted on'),
+    e(39,17,'browsed'),
+    e(40,35,'accessed'),
+  ]);
+
+  var container = document.getElementById('network-container');
+  var options = {
+    physics: { stabilization: {iterations: 200}, barnesHut: {gravitationalConstant:-3000, springLength:180} },
+    interaction: { hover: true, tooltipDelay: 200 },
+    edges: { smooth: {type:'cubicBezier', forceDirection:'horizontal'} },
+    layout: { improvedLayout: true }
+  };
+  new vis.Network(container, {nodes:nodes, edges:edges}, options);
+}
+
+// ── Evidence grid ─────────────────────────────────────────────────────────────
+function buildEvidence() {
+  window._evidenceBuilt = true;
+
+  var screenshots = [
+    'bestusaleads_about_us_2023_wayback.png',
+    'bestusaleads_com_CURRENT.png',
+    'bestusaleads_contact_PAKISTAN_PHONE_2023_archived.png',
+    'bestusaleads_contact_PK_PHONE_2023_wayback.png',
+    'bestusaleads_homepage_2021_US_VOIP_numbers_wayback.png',
+    'facebook_foxmarketing_fm.png',
+    'foxmarketing_cc_footer_INFINITEETECH_credit.png',
+    'foxmarketing_cc_homepage_LIVE.png',
+    'foxmarketing_cc_telemarketing_page.png',
+    'foxmarketing_internal_monthlyreport_system.png',
+    'gravatar_winshost_alias.png',
+    'infiniteetech_developer_company.png',
+    'instagram_foxmarketing_fm_eid_posts.png',
+    'linkedin_about_FM_SERVICE_parent_company.png',
+    'linkedin_foxxmarketing_company_page.png',
+    'linkedin_KARACHI_PAKISTAN_founded_2018.png',
+    'privatesever_nameserver_infrastructure.png',
+    'PROOF_same_nameservers_foxmarketing_infiniteetech.png',
+    'pvtdomain_contact_page_full.png',
+    'pvtdomain_contact_page_scrolled.png',
+    'pvtdomain_LAHORE_ADDRESS_phone_numbers.png',
+    'pvtdomain_PAKISTAN_hosting_company.png',
+    'pvtdomain_reseller_portal.png',
+    'ssl_certificates_foxmarketing.png',
+    'ssl_certificates_pvtdomain_subdomains.png',
+    'telegram_myteka_handle_ACTIVE.png',
+    'wordpress_API_proof_username_myteka.png',
+    'wordpress_author_myteka_pvtdomain.png',
+  ];
+
+  var intelxFiles = [
+    'bestusaleads_domain.json','bigmoney_pk_ip.json','foxmarketing_cc.json',
+    'infiniteetech_com.json','infiniteetech_fresh.json','islamabad_webhosting.json',
+    'ksa_hosting.json','lahore_webhosting.json','leaddev29_fresh.json',
+    'ns9_privatesever.json','pk_ee0037_device.json','privatesever_com.json',
+    'pvtdomain_domain.json','pvtdomain_fresh.json','saudi_ip_5244.json',
+    'verify_privatesever_email.json','winshosting_pk.json','winshosting_pk_fresh.json',
+    'worldstream_ip1.json','worldstream_ip2.json',
+  ];
+
+  var rawFiles = [
+    'dns_recon.txt','holehe_email_recon.txt','infrastructure_expansion.txt',
+    'lahore_pakistan_identity.txt','ns9_customer_domains.txt','ns19_customer_domains.txt',
+    'whois_and_ip_recon.txt','winshosting_new_finding.txt',
+  ];
+
+  function makeGrid(containerId, files, basePath, icon) {
+    var g = document.getElementById(containerId);
+    files.forEach(function(f) {
+      var d = document.createElement('div');
+      d.className = 'evidence-item';
+      var name = f.replace(/_/g,' ').replace(/\.(png|json|txt|pdf)$/,'');
+      d.innerHTML = '<div class="icon">' + icon + '</div>' + name;
+      d.onclick = function() { window.open(basePath + f, '_blank'); };
+      g.appendChild(d);
+    });
+  }
+
+  makeGrid('screenshots-grid', screenshots, 'evidence/screenshots/', '🖼️');
+  makeGrid('intelx-grid', intelxFiles, 'evidence/intelx/', '🔍');
+  makeGrid('rawdata-grid', rawFiles, 'evidence/raw_data/', '📄');
+}
+
+// ── Maltego CSV preview ──────────────────────────────────────────────────────
+function buildMaltego() {
+  window._maltegoBuilt = true;
+  var csv = `Type,Value,Notes
+Person,Muhammad Umair,Suspect — real name from privatesever.com WHOIS (confirmed 2026-04-21)
+Alias,myteka,Username across WordPress/Facebook/Instagram/Telegram/Reddit
+EmailAddress,info@foxmarketing.cc,Primary business contact
+EmailAddress,careers@foxmarketing.cc,Recruitment
+EmailAddress,info@bestusaleads.com,Legacy business contact
+EmailAddress,hr@bestusaleads.com,HR contact
+EmailAddress,jobs@bestusaleads.com,Recruitment
+EmailAddress,sales@pvtdomain.com,Hosting sales
+EmailAddress,sales@privatesever.com,Infrastructure admin — in Epik 2021 breach
+EmailAddress,verify@privatesever.com,WHOIS technical contact (NEW — 2026-04-21)
+EmailAddress,hello@infiniteetech.com,IT company contact
+PhoneNumber,+92-42-35781666,Landline — Lahore Pakistan
+PhoneNumber,+92-312-4188424,Cell 1
+PhoneNumber,+92-336-4475528,Cell 2 — SHARED with winshosting.pk (KEY LINK)
+PhoneNumber,+92-313-8884422,Cell 3 — from privatesever.com WHOIS (NEW — 2026-04-21)
+PhoneNumber,+1-314-834-4425,US VoIP front number (St. Louis MO)
+PhoneNumber,+1-314-763-3511,US VoIP front number (St. Louis MO)
+Location,Office #107 Sajjad Center H3 Block Johar Town Lahore Punjab 54000 PK,WHOIS address — privatesever.com
+Location,PL-20 Siddiq Trade Center Gulberg III Lahore PK,Business address
+Location,Sector 15-A/5 Buffer Zone Karachi Sindh 75950 PK,LinkedIn/Facebook address
+Website,foxmarketing.cc,ACTIVE — 2024–present — lead theft/telemarketing — Registrar: GoDaddy
+Website,bestusaleads.com,LEGACY — 2013–present — US insurance lead sales
+Website,pvtdomain.com,Pakistan web hosting & domain reseller
+Website,privatesever.com,Nameserver infrastructure — Registrar: Spaceship.com — registered 2014-08-28
+Website,infiniteetech.com,IT company — footer credit on foxmarketing.cc
+Website,winshosting.pk,CONFIRMED same operator — shared phone +92-336-4475528
+Website,winshosting.com,Associated domain — hubsol.com nameservers
+Website,mojaz.org,Customer — uses mm1/mm2.privatesever.com as NS
+Website,islamabadwebhosting.com,Operator's Pakistan hosting brand — in Slow-dom Feb 2026 infostealer
+Website,webhostinglahore.com,Operator's Lahore hosting brand — in Slow-dom Feb 2026
+Website,ksahosting.com,Operator's Saudi Arabia hosting brand — browsed by 2 SA infostealer devices
+Website,hostinaustralia.com,Operator's Australia-branded hosting — in Slow-dom Feb 2026
+Website,hostinturkey.com,Operator's Turkey-branded hosting
+Website,hostingbangla.com,Operator's Bangladesh-branded hosting
+Website,malaysianhost.com,Operator's Malaysia-branded hosting
+Website,serverslot.com,Operator's generic hosting brand
+Website,vpsserveruae.com,Operator's UAE VPS brand
+Website,argentinavpsserver.com,Operator's Argentina VPS brand
+Website,egyptvpsserver.com,Operator's Egypt VPS brand
+Website,hongkongvpsserver.com,Operator's HK VPS brand
+Website,pkniccard.pk,Pakistan national ID card/domain services — hosted on operator infrastructure
+Website,americoagent.com,Americo life insurance agent portal — victim account accessed April 20 2026
+IPv4Address,51.79.230.235,OVHcloud France — foxmarketing.cc / cPanel
+IPv4Address,51.161.209.19,OVHcloud Canada — bestusaleads.com / pvtdomain.com
+IPv4Address,107.200.147.244,Troy MI 48085 USA — AT&T residential — unauthorized Americo login April 20 2026
+IPv4Address,182.188.88.225,Pakistan 'bigmoney' IP — browsed infiniteetech.com
+IPv4Address,5.244.65.199,Saudi Arabia — infostealer device — Slow-dom logs targeting all operator domains
+IPv4Address,41.248.145.181,Morocco Rabat [n7] — has winshosting.com credentials
+IPv4Address,41.248.133.202,Morocco Tangier [n5] — leaddev29@gmail.com Telegram credential
+IPv4Address,105.159.229.221,Morocco Casablanca — has americoagent.com credentials
+IPv4Address,89.38.98.88,WorldStream NL — privatesever.com da/da1/da2/da100/da200 nameserver IPs
+IPv4Address,185.177.125.110,WorldStream NL — ns19/ns20.privatesever.com + mm1/mm2 (mail)
+IPv4Address,45.14.135.55,WorldStream NL — ns21/ns22.privatesever.com + wp.privatesever.com
+IPv4Address,89.39.104.95,WorldStream NL — ns5/ns7.privatesever.com
+IPv4Address,89.39.104.97,WorldStream NL — ns6/ns8.privatesever.com
+IPv4Address,51.68.204.165,UK provider — ns21/ns22.privatesever.com secondary
+IPv4Address,89.39.104.94,WorldStream NL — win.privatesever.com
+IPv4Address,144.217.76.53,OVHcloud — ns9/ns10.privatesever.com + cp.pvtdomain.com
+IPv4Address,41.207.10.128,Côte d'Ivoire device — browsed WorldStream IP 89.38.98.88
+IPv4Address,203.81.89.135,Myanmar device — browsed ns9.privatesever.com-hosted domains (2023)
+NameServer,ns9.privatesever.com,Serves foxmarketing/pvtdomain/bestusaleads/infiniteetech
+NameServer,ns10.privatesever.com,Serves foxmarketing/pvtdomain/bestusaleads/infiniteetech
+NameServer,ns19.privatesever.com,Serves winshosting.pk / mojaz.org
+NameServer,ns20.privatesever.com,Serves winshosting.pk / mojaz.org
+Organization,Fox Marketing,Active telemarketing company — Karachi/Lahore — Lead theft operation
+Organization,FM Service,Parent company of Fox Marketing (LinkedIn) — Karachi
+Organization,pvtdomain.com,Pakistan hosting reseller — OrderBox slug 'pvt'
+SocialAccount,facebook.com/myteka,Facebook profile — myteka
+SocialAccount,instagram.com/myteka,Instagram profile — @myteka
+SocialAccount,t.me/myteka,Telegram handle — @myteka — CONFIRMED ACTIVE
+SocialAccount,linkedin.com/company/foxxmarketing,LinkedIn company page (double-x)
+SocialAccount,gravatar.com/winshost,Gravatar alias 'winshost' — links to winshosting.pk identity`;
+
+  var rows = csv.trim().split('\n').map(function(r){ return r.split(','); });
+  var header = rows[0];
+  var html = '<table><tr>' + header.map(function(h){ return '<th>'+h+'</th>'; }).join('') + '</tr>';
+  rows.slice(1).forEach(function(r){
+    html += '<tr>' + r.map(function(c,i){ return '<td>'+(c||'')+'</td>'; }).join('') + '</tr>';
+  });
+  html += '</table>';
+  document.getElementById('csv-preview').innerHTML = html;
+}
+</script>
+</body>
+</html>
