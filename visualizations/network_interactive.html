@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fox Marketing / Muhammad Umair — Network Graph</title>
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<style>
+  body { margin: 0; background: #0d1117; color: #c9d1d9; font-family: monospace; }
+  #header { padding: 12px 20px; background: #161b22; border-bottom: 1px solid #30363d; }
+  h1 { margin: 0; font-size: 16px; color: #f0883e; }
+  #subtitle { font-size: 11px; color: #8b949e; margin-top: 4px; }
+  #network { width: 100%; height: calc(100vh - 80px); }
+  #legend { position: fixed; bottom: 20px; right: 20px; background: #161b22;
+             border: 1px solid #30363d; padding: 12px; font-size: 10px; z-index:99; }
+  .leg { display: flex; align-items: center; margin: 3px 0; }
+  .dot { width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; flex-shrink:0; }
+</style>
+</head>
+<body>
+<div id="header">
+  <h1>Fox Marketing / Muhammad Umair — Lead Theft Network Map</h1>
+  <div id="subtitle">Updated 2026-04-21 · 41 nodes · 47 edges · Drag to explore · Scroll to zoom</div>
+</div>
+<div id="network"></div>
+<div id="legend">
+  <b style="color:#f0883e">Legend</b><br>
+  <div class="leg"><div class="dot" style="background:#b91c1c"></div>Identified Suspect</div>
+  <div class="leg"><div class="dot" style="background:#7f1d1d"></div>Fraud Websites</div>
+  <div class="leg"><div class="dot" style="background:#92400e"></div>Operator Companies</div>
+  <div class="leg"><div class="dot" style="background:#166534"></div>Physical Identity</div>
+  <div class="leg"><div class="dot" style="background:#1e3a5f"></div>Servers / Infrastructure</div>
+  <div class="leg"><div class="dot" style="background:#312e81"></div>Email Addresses</div>
+  <div class="leg"><div class="dot" style="background:#4c1d95"></div>Social / Username</div>
+  <div class="leg"><div class="dot" style="background:#134e4a"></div>Infostealer Activity</div>
+  <div class="leg"><div class="dot" style="background:#365314"></div>Morocco Cluster</div>
+  <div class="leg"><div class="dot" style="background:#7c2d12"></div>Troy MI Unknown Actor</div>
+  <div class="leg"><div class="dot" style="background:#374151"></div>Third Parties</div>
+</div>
+<script>
+var nodes = new vis.DataSet([
+  {
+    "id": 0,
+    "label": "\u2605 MUHAMMAD UMAIR \u2605\nUsername: myteka\nReal name from privatesever.com WHOIS\nConfirmed 2026-04-21",
+    "color": {
+      "background": "#b91c1c",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 1,
+    "label": "Office #107, Sajjad Center\nH3 Block, Johar Town\nLahore, Punjab 54000, PK\n(WHOIS \u2014 privatesever.com)",
+    "color": {
+      "background": "#166534",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 2,
+    "label": "PL-20 Siddiq Trade Center\nGulberg III, Lahore, PK\n(Business address)",
+    "color": {
+      "background": "#166534",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 3,
+    "label": "Sector 15-A/5 Buffer Zone\nKarachi, Sindh 75950, PK\n(LinkedIn/Facebook)",
+    "color": {
+      "background": "#166534",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 4,
+    "label": "+92 42 35781666\nLandline, Lahore",
+    "color": {
+      "background": "#15803d",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 5,
+    "label": "+92 312 4188424\nCell 1",
+    "color": {
+      "background": "#15803d",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 6,
+    "label": "+92 336 4475528\nCell 2 \u2014 SHARED with\nwinshosting.pk",
+    "color": {
+      "background": "#15803d",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 7,
+    "label": "+92 313 8884422\nCell 3 \u2014 from WHOIS\n(NEW 2026-04-21)",
+    "color": {
+      "background": "#15803d",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 8,
+    "label": "foxmarketing.cc\nACTIVE \u2014 2024\u2013present\nLead theft / telemarketing\nRegistrar: GoDaddy",
+    "color": {
+      "background": "#7f1d1d",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 9,
+    "label": "bestusaleads.com\nLEGACY \u2014 2013\u2013present\nUS insurance lead sales",
+    "color": {
+      "background": "#7f1d1d",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 10,
+    "label": "pvtdomain.com\nPakistan Web Hosting\n& Domain Reseller\nSlug: 'pvt' (OrderBox)",
+    "color": {
+      "background": "#92400e",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 11,
+    "label": "privatesever.com\nNameserver Infrastructure\nRegistered: 2014-08-28\nRegistrar: Spaceship.com",
+    "color": {
+      "background": "#92400e",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 12,
+    "label": "infiniteetech.com\nIT Company / Developer\nFooter credit on foxmarketing.cc",
+    "color": {
+      "background": "#92400e",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 13,
+    "label": "winshosting.pk\nwinshosting.com\nShared phone: +92 336 4475528\nCONFIRMED same operator",
+    "color": {
+      "background": "#92400e",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 14,
+    "label": "FM Service\n(Parent Company)\nKarachi, Sindh \u2014 LinkedIn\nFounded pre-2018",
+    "color": {
+      "background": "#92400e",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 15,
+    "label": "51.79.230.235\nOVHcloud (France)\nfoxmarketing.cc / cPanel",
+    "color": {
+      "background": "#1e3a5f",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 16,
+    "label": "51.161.209.19\nOVHcloud (Canada)\nbestusaleads.com\npvtdomain.com",
+    "color": {
+      "background": "#1e3a5f",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 17,
+    "label": "ns9.privatesever.com\nns10.privatesever.com\n(foxmarketing, pvtdomain,\nbestusaleads, infiniteetech)",
+    "color": {
+      "background": "#1d3557",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 18,
+    "label": "ns19.privatesever.com\nns20.privatesever.com\n(winshosting.pk,\nmojaz.org)",
+    "color": {
+      "background": "#1d3557",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 19,
+    "label": "info@foxmarketing.cc\ncareers@foxmarketing.cc\nPrimary business contact",
+    "color": {
+      "background": "#312e81",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 20,
+    "label": "info@bestusaleads.com\nhr@ / jobs@bestusaleads.com\nLegacy contacts",
+    "color": {
+      "background": "#312e81",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 21,
+    "label": "sales@pvtdomain.com\nHosting sales contact",
+    "color": {
+      "background": "#312e81",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 22,
+    "label": "sales@privatesever.com\n\u2713 archive.org account\nEpik 2021 breach hit",
+    "color": {
+      "background": "#312e81",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 23,
+    "label": "verify@privatesever.com\nWHOIS technical contact\n(NEW 2026-04-21)",
+    "color": {
+      "background": "#312e81",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 24,
+    "label": "hello@infiniteetech.com\nsupport@infiniteetech.com",
+    "color": {
+      "background": "#312e81",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 25,
+    "label": "myteka\nWordPress / WP author\nFacebook / Instagram\nTelegram @myteka\nReddit (deleted)",
+    "color": {
+      "background": "#4c1d95",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 26,
+    "label": "LinkedIn: foxxmarketing\n(double-x)\n11-50 employees\nFounded 2018",
+    "color": {
+      "background": "#4c1d95",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 27,
+    "label": "Gravatar: winshost\nLinks winshosting.pk\nidentity to operator",
+    "color": {
+      "background": "#4c1d95",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 28,
+    "label": "April 2026 'Slow-dom'\nInforstealer Campaign\nSaudi device 5.244.65.199\nContains ALL three domains",
+    "color": {
+      "background": "#134e4a",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 29,
+    "label": "Pakistan IP 182.188.88.225\n'bigmoney' tag\nBrowsed infiniteetech.com\n(operator's IT company)",
+    "color": {
+      "background": "#134e4a",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 30,
+    "label": "41.248.145.181 [n7]\nRabat, Morocco\nwinshosting.com creds\nin Email_Pass.txt",
+    "color": {
+      "background": "#365314",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 31,
+    "label": "41.248.133.202 [n5]\nTangier, Morocco\nleaddev29@gmail.com\nTelegram credential file",
+    "color": {
+      "background": "#365314",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 32,
+    "label": "105.159.229.221\nCasablanca, Morocco\namericoagent.com creds\n'hostate 2/mleon2.txt'",
+    "color": {
+      "background": "#365314",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 33,
+    "label": "UNKNOWN ACTOR\n107.200.147.244\nAT&T Residential\nTroy, MI 48085 USA\nApril 20, 2026",
+    "color": {
+      "background": "#7c2d12",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 34,
+    "label": "Americo Life Insurance\naccount.americoagent.com\nUnauthorized login\nApril 20, 2026",
+    "color": {
+      "background": "#431407",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 35,
+    "label": "GoDaddy\nRegistrar: foxmarketing.cc",
+    "color": {
+      "background": "#374151",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 36,
+    "label": "OVHcloud\nAS16276\nabuse: noc@ovh.net",
+    "color": {
+      "background": "#374151",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 37,
+    "label": "Spaceship.com\nRegistrar: privatesever.com\nabuse: abuse@spaceship.com",
+    "color": {
+      "background": "#374151",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 38,
+    "label": "OrderBox / ResellerClub\nHosting reseller platform\ndp.pvtdomain.com \u2192 cp.myorderbox.com",
+    "color": {
+      "background": "#374151",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 39,
+    "label": "hubsol.com / hubsol.ae\nDubai-based DNS provider\nNS for winshosting.com",
+    "color": {
+      "background": "#374151",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  },
+  {
+    "id": 40,
+    "label": "mojaz.org\nPakistan microfinance NGO\nUses mm1/mm2.privatesever.com\n(customer of operator)",
+    "color": {
+      "background": "#374151",
+      "border": "#666"
+    },
+    "font": {
+      "color": "white",
+      "size": 11
+    },
+    "shape": "box",
+    "margin": 8
+  }
+]);
+var edges = new vis.DataSet([
+  {
+    "from": 0,
+    "to": 1,
+    "label": "WHOIS registrant",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 2,
+    "label": "business address",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 3,
+    "label": "LinkedIn/FB",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 4,
+    "label": "",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 6,
+    "label": "",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 22,
+    "label": "",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 25,
+    "label": "username",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 26,
+    "label": "company page",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 27,
+    "label": "winshost alias",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 8,
+    "label": "operates",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 9,
+    "label": "operates",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 10,
+    "label": "owns",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 11,
+    "label": "owns/admin",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 12,
+    "label": "runs",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 13,
+    "label": "confirmed owner (shared phone)",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 14,
+    "to": 8,
+    "label": "parent of (LinkedIn)",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 0,
+    "to": 14,
+    "label": "founder",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 8,
+    "to": 19,
+    "label": "",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 10,
+    "to": 21,
+    "label": "",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 11,
+    "to": 23,
+    "label": "",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 8,
+    "to": 15,
+    "label": "hosted on",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 9,
+    "to": 16,
+    "label": "hosted on",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 10,
+    "to": 16,
+    "label": "hosted on",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 15,
+    "to": 36,
+    "label": "",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 8,
+    "to": 35,
+    "label": "registered",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 11,
+    "to": 37,
+    "label": "registered",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 10,
+    "to": 38,
+    "label": "reseller slug:'pvt'",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 11,
+    "to": 17,
+    "label": "provides NS",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 11,
+    "to": 18,
+    "label": "provides NS",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 8,
+    "to": 17,
+    "label": "uses NS",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 9,
+    "to": 17,
+    "label": "uses NS",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 10,
+    "to": 17,
+    "label": "uses NS",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 12,
+    "to": 17,
+    "label": "uses NS \u26a0SAME",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 13,
+    "to": 18,
+    "label": "uses NS",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 40,
+    "to": 18,
+    "label": "uses NS",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 13,
+    "to": 39,
+    "label": "winshosting.com uses hubsol NS",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 6,
+    "to": 13,
+    "label": "SAME NUMBER +92 336 4475528 \u2605 KEY LINK \u2605",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 28,
+    "to": 8,
+    "label": "domain tracked in Slow-dom 2026",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 28,
+    "to": 10,
+    "label": "domain tracked",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 28,
+    "to": 11,
+    "label": "domain tracked",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 28,
+    "to": 13,
+    "label": "domain tracked",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 29,
+    "to": 12,
+    "label": "browsed operator's IT site",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 30,
+    "to": 13,
+    "label": "has credentials",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 31,
+    "to": 20,
+    "label": "leaddev29@gmail Telegram bundle",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 32,
+    "to": 34,
+    "label": "has credentials mleon2.txt",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 33,
+    "to": 34,
+    "label": "unauthorized login April 20 2026 Windows 11 / Chrome",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  },
+  {
+    "from": 8,
+    "to": 33,
+    "label": "sold leads to (alleged)",
+    "arrows": "to",
+    "color": {
+      "color": "#555"
+    },
+    "font": {
+      "color": "#aaa",
+      "size": 9
+    }
+  }
+]);
+var container = document.getElementById("network");
+var network = new vis.Network(container, {nodes, edges}, {
+  physics: { stabilization: {iterations: 200}, barnesHut: { gravitationalConstant: -8000, springLength: 180 } },
+  interaction: { hover: true, tooltipDelay: 200, zoomView: true, dragView: true },
+  layout: { improvedLayout: true }
+});
+</script>
+</body>
+</html>

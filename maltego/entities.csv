@@ -1,0 +1,52 @@
+Type,Value,Notes
+Person,Muhammad Umair,Suspect — real name from privatesever.com WHOIS (confirmed 2026-04-21)
+Alias,myteka,Username across WordPress/Facebook/Instagram/Telegram/Reddit
+EmailAddress,info@foxmarketing.cc,Primary business contact
+EmailAddress,careers@foxmarketing.cc,Recruitment
+EmailAddress,info@bestusaleads.com,Legacy business contact
+EmailAddress,hr@bestusaleads.com,HR contact
+EmailAddress,jobs@bestusaleads.com,Recruitment
+EmailAddress,sales@pvtdomain.com,Hosting sales
+EmailAddress,sales@privatesever.com,Infrastructure admin — archive.org account — in Epik 2021 breach
+EmailAddress,verify@privatesever.com,WHOIS technical contact (NEW — 2026-04-21)
+EmailAddress,hello@infiniteetech.com,IT company contact
+EmailAddress,support@infiniteetech.com,IT company support
+PhoneNumber,+92-42-35781666,Landline — Lahore Pakistan
+PhoneNumber,+92-312-4188424,Cell 1
+PhoneNumber,+92-336-4475528,Cell 2 — SHARED with winshosting.pk (KEY LINK)
+PhoneNumber,+92-313-8884422,Cell 3 — from privatesever.com WHOIS (NEW — 2026-04-21)
+PhoneNumber,+1-314-834-4425,US VoIP front number (St. Louis MO)
+PhoneNumber,+1-314-763-3511,US VoIP front number (St. Louis MO)
+Location,Office #107 Sajjad Center H3 Block Johar Town Lahore Punjab 54000 PK,WHOIS address — privatesever.com
+Location,PL-20 Siddiq Trade Center Gulberg III Lahore PK,Business address
+Location,Sector 15-A/5 Buffer Zone Karachi Sindh 75950 PK,LinkedIn/Facebook address
+Website,foxmarketing.cc,ACTIVE — 2024–present — lead theft/telemarketing — Registrar: GoDaddy
+Website,bestusaleads.com,LEGACY — 2013–present — US insurance lead sales
+Website,pvtdomain.com,Pakistan web hosting & domain reseller
+Website,privatesever.com,Nameserver infrastructure — Registrar: Spaceship.com — registered 2014-08-28
+Website,infiniteetech.com,IT company — footer credit on foxmarketing.cc
+Website,winshosting.pk,CONFIRMED same operator — shared phone +92-336-4475528
+Website,winshosting.com,Associated domain — hubsol.com nameservers
+Website,mojaz.org,Customer — uses mm1/mm2.privatesever.com as NS
+Website,cheap-backlink-service.com,Secondary service — LinkForge brand
+IPv4Address,51.79.230.235,OVHcloud France — foxmarketing.cc / cPanel
+IPv4Address,51.161.209.19,OVHcloud Canada — bestusaleads.com / pvtdomain.com
+NameServer,ns9.privatesever.com,Serves foxmarketing/pvtdomain/bestusaleads/infiniteetech
+NameServer,ns10.privatesever.com,Serves foxmarketing/pvtdomain/bestusaleads/infiniteetech
+NameServer,ns19.privatesever.com,Serves winshosting.pk / mojaz.org
+NameServer,ns20.privatesever.com,Serves winshosting.pk / mojaz.org
+Organization,Fox Marketing,Active telemarketing company — Karachi/Lahore — Lead theft operation
+Organization,FM Service,Parent company of Fox Marketing (LinkedIn) — Karachi
+Organization,pvtdomain.com,Pakistan hosting reseller — OrderBox slug 'pvt'
+SocialAccount,facebook.com/myteka,Facebook profile — myteka
+SocialAccount,instagram.com/myteka,Instagram profile — @myteka
+SocialAccount,t.me/myteka,Telegram handle — @myteka — CONFIRMED ACTIVE
+SocialAccount,linkedin.com/company/foxxmarketing,LinkedIn company page (double-x)
+SocialAccount,gravatar.com/winshost,Gravatar alias 'winshost' — links to winshosting.pk identity
+IPv4Address,107.200.147.244,Troy MI 48085 USA — AT&T residential — unauthorized Americo login April 20 2026
+IPv4Address,182.188.88.225,Pakistan 'bigmoney' IP — browsed infiniteetech.com
+IPv4Address,5.244.65.199,Saudi Arabia — infostealer device — Slow-dom logs targeting all operator domains
+IPv4Address,41.248.145.181,Morocco Rabat [n7] — has winshosting.com credentials
+IPv4Address,41.248.133.202,Morocco Tangier [n5] — leaddev29@gmail.com Telegram credential
+IPv4Address,105.159.229.221,Morocco Casablanca — has americoagent.com credentials
+Website,americoagent.com,Americo life insurance agent portal — victim account accessed April 20 2026

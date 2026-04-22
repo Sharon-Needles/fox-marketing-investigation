@@ -1,0 +1,27 @@
+===== DNS RECON: foxmarketing.cc =====
+--- A record ---
+51.79.230.235
+--- MX records ---
+0 mail.foxmarketing.cc.
+--- TXT records (SPF/DKIM) ---
+"v=spf1 +a +mx +ip4:51.79.230.235 +ip4:144.217.76.53 ~all"
+--- NS records ---
+ns10.privatesever.com.
+ns9.privatesever.com.
+--- SOA ---
+ns9.privatesever.com. sales.privatesever.com. 2026040501 3600 1800 1209600 86400
+
+===== DNS RECON: bestusaleads.com =====
+
+===== SUBDOMAIN: monthlyreport.foxmarketing.cc =====
+51.79.230.235
+
+===== privatesever.com (shared NS host) =====
+51.79.230.235
+0 privatesever.com.
+"v=spf1 +a +mx +ip4:51.79.230.235 +ip4:144.217.76.53 +ip4:212.8.242.106 +ip4:194.88.106.241 +ip4:194.88.106.242 +ip4:194.88.106.243 ~all"
+
+===== REVERSE IP LOOKUPS =====
+foxmarketing.cc => 51.79.230.235
+cp.pvtdomain.com.
+bestusaleads.com => (no record)

@@ -1,0 +1,148 @@
+================================================================================
+  ABUSE REPORTS — Fox Marketing Lead Theft Network
+  Prepared: 2026-04-21
+  Suspect : Muhammad Umair (username: myteka)
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SUBJECT: Fraudulent Lead Theft / Identity Fraud — Muhammad Umair / Fox Marketing
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SUSPECT IDENTITY (CONFIRMED):
+  Name     : Muhammad Umair
+  Username : myteka (Facebook, Instagram, Telegram, Reddit)
+  Email    : info@foxmarketing.cc
+             verify@privatesever.com (WHOIS contact)
+             sales@privatesever.com
+  Phones   : +92 42 35781666 (landline, Lahore)
+             +92 312 4188424 (cell)
+             +92 336 4475528 (cell — also on winshosting.pk)
+             +92 313 8884422 (cell — WHOIS, privatesever.com)
+  Addresses:
+    - Office# 107, Sajjad Center, H3 Block, Johar Town,
+      Lahore, Punjab 54000, Pakistan (privatesever.com WHOIS)
+    - PL-20 Siddiq Trade Center, Gulberg III, Lahore, Pakistan (business)
+    - Sector 15-A/5 Buffer Zone, Karachi, Pakistan (LinkedIn/Facebook)
+
+CRIMINAL NETWORK:
+  foxmarketing.cc       — primary fraud business (GoDaddy)
+  bestusaleads.com      — stolen lead sales site (OVH 51.161.209.19)
+  pvtdomain.com         — hosting reseller (OVH 51.161.209.19)
+  privatesever.com      — shared hosting infrastructure (own nameservers)
+  winshosting.pk        — shared phone +92 336 4475528 (confirmed same operator)
+  infiniteetech.com     — IT services front
+
+SERVERS (OVH):
+  51.79.230.235  — foxmarketing.cc, cPanel hosting
+  51.161.209.19  — bestusaleads.com, pvtdomain.com
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPORT 1: FBI IC3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+URL: https://www.ic3.gov
+Category: Internet Crime / Identity Theft / Fraud
+
+Summary:
+A Pakistan-based operation run by Muhammad Umair ("myteka") operating as
+"Fox Marketing" (foxmarketing.cc, bestusaleads.com) is collecting US consumer
+insurance leads through fraudulent means and reselling them. A buyer of these
+leads (AT&T residential IP 107.200.147.244, Troy MI 48085) used the stolen PII
+to access victim insurance accounts at Americo (americoagent.com) on April 20,
+2026. The victim account (zil9090@hotmail.com) showed unauthorized login from
+the Troy MI IP.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPORT 2: OVHcloud Abuse
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TO: noc@ovh.net (confirmed via RIPE abuse-contact-finder)
+Subject: Fraud / Identity Theft Operation — IPs 51.79.230.235, 51.161.209.19
+
+Please investigate and suspend the following OVH-hosted IPs used in a US
+consumer lead theft and insurance fraud operation:
+  51.79.230.235 — foxmarketing.cc (fraud front)
+  51.161.209.19 — bestusaleads.com (stolen lead sales), pvtdomain.com
+
+Operator: Muhammad Umair, +92 313 8884422, verify@privatesever.com
+Address: Office# 107, Sajjad Center, H3 Block, Johar Town, Lahore 54000, PK
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPORT 3: GoDaddy Abuse (foxmarketing.cc registrar)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TO: abuse@godaddy.com
+Subject: Fraud Domain — foxmarketing.cc
+
+foxmarketing.cc is operated by Muhammad Umair (info@foxmarketing.cc,
++92 336 4475528) and used to collect and sell stolen US consumer insurance
+leads (PII including SSN, DOB, contact info). Requesting domain suspension.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPORT 4: Spaceship.com Abuse (privatesever.com registrar)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TO: abuse@spaceship.com
+Subject: Domain Used in Fraud Operation — privatesever.com
+
+privatesever.com (registrant: Muhammad Umair, verify@privatesever.com,
++92 313 8884422, Office# 107 Sajjad Center H3 Block Johar Town Lahore 54000 PK)
+is the infrastructure core of a US insurance lead theft operation. This domain
+provides nameserver/hosting services for bestusaleads.com and foxmarketing.cc,
+which fraudulently collect and sell US consumer PII.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPORT 5: Pakistan FIA Cybercrime Wing
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+URL: https://fia.gov.pk/cybercrime
+or: https://complaint.fia.gov.pk
+
+Subject: Pakistan National Operating Cyber Fraud Against US Consumers
+
+Muhammad Umair, operating as "Fox Marketing" from Lahore, Pakistan, is running
+a business that fraudulently obtains US consumer insurance leads and sells them.
+This causes direct financial and identity harm to US citizens.
+
+Known addresses:
+  1. Office# 107, Sajjad Center, H3 Block, Johar Town, Lahore, Punjab 54000
+  2. PL-20 Siddiq Trade Center, Gulberg III, Lahore
+  3. Sector 15-A/5 Buffer Zone, Karachi
+
+Contact details: +92 313 8884422, +92 336 4475528, +92 312 4188424,
+                 +92 42 35781666, info@foxmarketing.cc
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPORT 6: AT&T Preservation Letter (Troy MI actor)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TO: abuse@att.net (or legal process: att.com/subpoena)
+Subject: Evidence Preservation Request — IP 107.200.147.244
+
+Please preserve all subscriber records and connection logs for:
+  IP Address: 107.200.147.244
+  Date/Time : Monday, April 20, 2026 (approximate time of Americo login)
+  Context   : This IP was used for unauthorized access to a US consumer's
+              life insurance account at Americo (americoagent.com)
+  
+Records to preserve: subscriber name, billing address, account number,
+connection logs for April 20–21 2026.
+
+Note: Formal legal process (civil subpoena or 18 U.S.C. § 2703 order) will
+follow. This letter requests preservation only.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPORT 7: Americo Fraud Team
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Contact Americo security/fraud team (find via americoagent.com contact page)
+
+Request:
+1. Pull ALL logins from IP 107.200.147.244 — how many accounts accessed?
+2. Any accounts REGISTERED from this IP? (would have actor's own email)
+3. Any email/name associated with this IP in their system
+4. Confirm unauthorized login to zil9090@hotmail.com on April 20, 2026
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TIMELINE OF EVIDENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2014-08-28  privatesever.com registered by Muhammad Umair (Spaceship)
+2022        Victim's credentials stolen in Nigeria/UAE infostealer campaign
+2025        Victim's credentials appear in Colombian IP autofill theft
+2026-04-20  Troy MI actor (107.200.147.244) logs into victim's Americo account
+2026-04-21  Muhammad Umair (Fox Marketing) identified as lead theft operator
+            via privatesever.com WHOIS (viewdns.info + whois.com both confirm)

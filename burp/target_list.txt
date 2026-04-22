@@ -1,0 +1,35 @@
+# Fox Marketing Investigation — Burp Target List
+# Import: Target > Site Map > Import from file
+# Updated: 2026-04-21
+#
+# ─── PRIMARY FRAUD SITES ─────────────────────────────────────────────────────
+https://foxmarketing.cc
+https://www.foxmarketing.cc
+https://bestusaleads.com
+https://www.bestusaleads.com
+#
+# ─── OPERATOR INFRASTRUCTURE ─────────────────────────────────────────────────
+https://pvtdomain.com
+https://www.pvtdomain.com
+https://cp.pvtdomain.com
+https://kb.pvtdomain.com
+https://privatesever.com
+https://www.privatesever.com
+https://infiniteetech.com
+https://www.infiniteetech.com
+https://winshosting.pk
+https://www.winshosting.pk
+https://winshosting.com
+#
+# ─── SERVERS (direct IP access) ──────────────────────────────────────────────
+http://51.79.230.235
+https://51.79.230.235
+http://51.161.209.19
+https://51.161.209.19
+#
+# ─── IMPORT INSTRUCTIONS ─────────────────────────────────────────────────────
+# 1. Burp > Target > Scope > Load (for scope.json)
+# 2. Proxy > HTTP History > right-click > Add to scope
+# 3. Run Spider/Crawler against each target
+# 4. Check for admin panels: /admin, /wp-admin, /cpanel, /webmail
+# 5. Check common cPanel ports: :2082 (http), :2083 (https), :2086, :2087

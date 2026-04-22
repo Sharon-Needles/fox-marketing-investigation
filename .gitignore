@@ -1,0 +1,13 @@
+# Victim PII — never commit
+*victim*
+*zil9090*
+*marian*
+
+# Raw infostealer file reads (contain victim creds)
+evidence/intelx/file_reads/
+
+# Local scratch
+*.pyc
+__pycache__/
+.DS_Store
+*.swp

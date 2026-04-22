@@ -1,0 +1,25 @@
+{
+  "_comment": "Burp Suite target scope — Fox Marketing investigation. Import via Target > Scope > Load.",
+  "target": {
+    "scope": {
+      "advanced_mode": true,
+      "exclude": [],
+      "include": [
+        {"enabled": true, "file": "", "host": "foxmarketing\\.cc", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": ".*\\.foxmarketing\\.cc", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": "bestusaleads\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": ".*\\.bestusaleads\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": "pvtdomain\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": ".*\\.pvtdomain\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": "privatesever\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": ".*\\.privatesever\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": "infiniteetech\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": ".*\\.infiniteetech\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": "winshosting\\.pk", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": "winshosting\\.com", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": "51\\.79\\.230\\.235", "port": "", "protocol": "any"},
+        {"enabled": true, "file": "", "host": "51\\.161\\.209\\.19", "port": "", "protocol": "any"}
+      ]
+    }
+  }
+}

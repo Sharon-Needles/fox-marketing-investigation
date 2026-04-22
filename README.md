@@ -1,0 +1,162 @@
+# Fox Marketing Lead Theft Investigation
+
+> **Status**: Active investigation — operator identified  
+> **Updated**: 2026-04-21  
+> **Investigators**: Independent OSINT research
+
+## Summary
+
+A Pakistan-based operation identified as **Fox Marketing** (operating under **Muhammad Umair**, username `myteka`) has been collecting US consumer insurance leads through fraudulent means and selling them since at least 2013. A buyer of these stolen leads used the victim PII to access US life insurance accounts without authorization in April 2026.
+
+This repository documents the full network map, supporting evidence, and abuse report templates.
+
+---
+
+## Identified Operator
+
+| Field | Value |
+|---|---|
+| **Real Name** | Muhammad Umair |
+| **Username** | `myteka` |
+| **Address (WHOIS)** | Office #107, Sajjad Center, H3 Block, Johar Town, Lahore, Punjab 54000, PK |
+| **Address (Business)** | PL-20 Siddiq Trade Center, Gulberg III, Lahore, PK |
+| **Address (LinkedIn/FB)** | Sector 15-A/5 Buffer Zone, Karachi, Sindh 75950, PK |
+| **Phone (Landline)** | +92 42 35781666 |
+| **Phone (Cell 1)** | +92 312 4188424 |
+| **Phone (Cell 2)** | +92 336 4475528 ← *shared with winshosting.pk* |
+| **Phone (Cell 3)** | +92 313 8884422 ← *from privatesever.com WHOIS* |
+| **Email** | info@foxmarketing.cc |
+| **Email (infra)** | verify@privatesever.com / sales@privatesever.com |
+| **Parent Company** | FM Service (Karachi) |
+
+**Name confirmed via**: privatesever.com WHOIS — two independent sources (viewdns.info + whois.com)
+
+---
+
+## Criminal Network
+
+```
+Muhammad Umair (myteka)
+├── foxmarketing.cc          ← active fraud front (GoDaddy, OVH 51.79.230.235)
+├── bestusaleads.com         ← legacy stolen-lead sales site (OVH 51.161.209.19)
+├── pvtdomain.com            ← Pakistan hosting reseller (OrderBox, slug 'pvt')
+├── privatesever.com         ← nameserver infrastructure (Spaceship.com)
+│   ├── ns9/ns10.privatesever.com  → serves all operator domains
+│   └── ns19/ns20.privatesever.com → serves winshosting.pk, mojaz.org
+├── infiniteetech.com        ← IT company (footer credit on foxmarketing.cc)
+├── winshosting.pk           ← CONFIRMED same operator (shared +92 336 4475528)
+└── FM Service               ← parent company (LinkedIn bio)
+```
+
+---
+
+## Network Visualization
+
+| File | Description |
+|---|---|
+| [`visualizations/network_interactive.html`](visualizations/network_interactive.html) | **Open this in browser** — drag/zoom force graph, 50+ nodes |
+| [`visualizations/network.png`](visualizations/network.png) | Static PNG — print-ready |
+| [`visualizations/network.svg`](visualizations/network.svg) | Scalable vector — high quality |
+| [`visualizations/build_graph.py`](visualizations/build_graph.py) | Regenerate graphs after updates |
+
+---
+
+## Key Evidence
+
+### Phone Number Crosslink (Critical)
+`+92 336 4475528` appears on **both** pvtdomain.com contact page AND winshosting.pk live website — definitively linking both to the same operator.
+
+### WHOIS Identity Confirmation (2026-04-21)
+`privatesever.com` was registered without WHOIS privacy. Registrar: Spaceship.com.  
+Registrant: **Muhammad Umair**, Office #107 Sajjad Center H3 Block Johar Town Lahore 54000 PK.  
+Confirmed by viewdns.info and whois.com independently.
+
+### Infostealer Infrastructure Cluster
+April 2026 Saudi Arabia infostealer device (5.244.65.199) browsed domain lists ("Slow-dom") containing `pvtdomain.com`, `privatesever.com`, AND `winshosting.pk` — all three in the same campaign. Confirms single operator cluster.
+
+### Morocco Credential Trafficking
+Three Morocco-based devices (Maroc Telecom / IAM residential) active in the same criminal ecosystem:
+- `41.248.145.181` [n7] — Rabat — has winshosting.com credentials
+- `41.248.133.202` [n5] — Tangier — Telegram credential bundle with leaddev29@gmail.com  
+- `105.159.229.221` — Casablanca — has americoagent.com credentials
+
+### April 2026 Insurance Fraud Event
+IP `107.200.147.244` (AT&T residential, Troy MI 48085) accessed a victim's Americo life insurance account (`account.americoagent.com`) on April 20, 2026 using Windows 11 / Chrome. The credentials originated from the Fox Marketing lead theft pipeline.
+
+---
+
+## Evidence Directory
+
+```
+evidence/
+├── screenshots/          # 25 screenshots — social profiles, websites, DNS, SSL
+├── raw_data/             # DNS recon, WHOIS, holehe results, infrastructure maps
+└── intelx/               # IntelligenceX search results (JSON) for all domains/IPs
+reports/
+├── MASTER_INVESTIGATION_REPORT.txt   # Full chronological dossier
+├── INVESTIGATION_OUTLINE.txt         # Stage 4 IntelX findings + next steps
+└── ABUSE_REPORT_TEMPLATE.txt         # Ready-to-send reports for 7 agencies
+maltego/
+├── entities.csv                      # Import into Maltego (50+ entities)
+├── IMPORT_GUIDE.md                   # Step-by-step Maltego import instructions
+└── ZACH_original_20260420.mtgl       # Original Maltego graph (pre-Stage 4)
+burp/
+├── scope.json                        # Burp Suite target scope (all operator domains)
+└── target_list.txt                   # URL list for Site Map import
+```
+
+---
+
+## Abuse Reports (Ready to Send)
+
+See [`reports/ABUSE_REPORT_TEMPLATE.txt`](reports/ABUSE_REPORT_TEMPLATE.txt) for ready-to-send text for:
+
+1. **FBI IC3** — https://www.ic3.gov
+2. **OVHcloud** — noc@ovh.net (servers 51.79.230.235 + 51.161.209.19)
+3. **GoDaddy** — abuse@godaddy.com (foxmarketing.cc registrar)
+4. **Spaceship.com** — abuse@spaceship.com (privatesever.com registrar)
+5. **Pakistan FIA Cybercrime Wing** — https://fia.gov.pk/cybercrime
+6. **AT&T** — abuse@att.net (preservation letter for Troy MI subscriber)
+7. **Americo Fraud Team** — via americoagent.com contact
+
+---
+
+## Investigation Timeline
+
+| Date | Event |
+|---|---|
+| ~2013 | bestusaleads.com registered — lead theft operation begins |
+| 2014-08-28 | privatesever.com registered by Muhammad Umair (Spaceship.com) |
+| 2018 | Fox Marketing LLC founded (LinkedIn) — Karachi subsidiary of FM Service |
+| 2021 | Epik.com breach — sales@privatesever.com appears in registrar records |
+| 2022 | Victim's credentials stolen in Nigeria/UAE infostealer campaigns |
+| 2024-08 | foxmarketing.cc domain registered (GoDaddy) |
+| 2025 | Victim's credentials appear in Colombian IP autofill theft |
+| 2026-04-11 | Initial Fox Marketing dossier compiled |
+| 2026-04-20 | Troy MI actor accesses victim's Americo account (unauthorized login) |
+| 2026-04-21 | **Muhammad Umair** confirmed as operator via WHOIS |
+| 2026-04-21 | IntelX Stage 4 complete — winshosting.pk + Morocco cluster confirmed |
+
+---
+
+## Stage 5 Searches (IntelX credits reset 2026-04-23)
+
+- `Muhammad Umair` — find additional breach exposure under real name
+- `verify@privatesever.com` — new email not yet searched
+- `+92 313 8884422` — new phone not yet searched  
+- `Sajjad Center Johar Town` — address not yet searched
+
+---
+
+## Methodology
+
+All investigation conducted using open-source intelligence (OSINT) only:
+- DNS enumeration, WHOIS, RDAP
+- IntelligenceX breach intelligence (free tier)
+- Holehe email-to-platform checker
+- CriminalIP threat scoring
+- theHarvester, subfinder, httpx
+- Wayback Machine historical snapshots
+- Public social media profiles
+
+No unauthorized access, hacking, or illegal activity was performed.

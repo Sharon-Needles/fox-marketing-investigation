@@ -1,0 +1,119 @@
+===== pvtdomain.com (reverse DNS host for 51.79.230.235) =====
+162.215.231.71
+0 pvtdomain.com.
+"v=spf1 +a +mx +ip4:51.161.209.19 +ip4:185.177.125.110 +ip4:185.177.125.127 +ip4:89.163.146.221 +ip4:212.8.242.106 +ip4:212.8.242.107 +ip4:212.8.242.108 +ip4:109.236.93.170 +ip4:174.142.68.166 ~all"
+ns19.pvtdomain.com.
+ns20.pvtdomain.com.
+
+===== cp.pvtdomain.com (cPanel panel?) =====
+51.79.230.235
+
+===== WHOIS: pvtdomain.com =====
+   Domain Name: PVTDOMAIN.COM
+   Registrar WHOIS Server: whois.spaceship.com
+   Registrar URL: http://www.spaceship.com
+   Updated Date: 2025-07-21T13:01:05Z
+   Registry Expiry Date: 2026-11-28T02:04:31Z
+   Registrar: Spaceship, Inc.
+   Registrar IANA ID: 3862
+   Registrar Abuse Contact Email: abuse@spaceship.com
+   Registrar Abuse Contact Phone: +1.9854014545
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: NS19.PVTDOMAIN.COM
+   Name Server: NS20.PVTDOMAIN.COM
+   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+>>> Last update of whois database: 2026-04-11T14:17:40Z <<<
+For more information on Whois status codes, please visit https://icann.org/epp
+NOTICE: The expiration date displayed in this record is the date the
+registrar's sponsorship of the domain name registration in the registry is
+currently set to expire. This date does not necessarily reflect the expiration
+date of the domain name registrant's agreement with the sponsoring
+registrar.  Users may consult the sponsoring registrar's Whois database to
+view the registrar's reported date of expiration for this registration.
+automated except as reasonably necessary to register domain names or
+about or related to a domain name registration record. VeriSign does not
+unsolicited, commercial advertising or solicitations via e-mail, telephone,
+domain names or modify existing registrations. VeriSign reserves the right
+Registrars.
+
+===== WHOIS: foxmarketing.cc =====
+   Domain Name: FOXMARKETING.CC
+   Registrar WHOIS Server: whois.godaddy.com
+   Registrar URL: http://www.godaddy.com
+   Updated Date: 2024-08-03T11:06:19Z
+   Registry Expiry Date: 2027-08-02T20:45:50Z
+   Registrar: GoDaddy.com, LLC
+   Registrar IANA ID: 146
+   Registrar Abuse Contact Email: abuse@godaddy.com
+   Registrar Abuse Contact Phone: 480-624-2505
+   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited
+   Domain Status: clientRenewProhibited https://icann.org/epp#clientRenewProhibited
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Domain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited
+   Name Server: NS10.PRIVATESEVER.COM
+   Name Server: NS9.PRIVATESEVER.COM
+   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+>>> Last update of WHOIS database: 2026-04-11T14:17:26Z <<<
+For more information on Whois status codes, please visit https://icann.org/epp
+NOTICE: The expiration date displayed in this record is the date the
+registrar's sponsorship of the domain name registration in the registry is
+currently set to expire. This date does not necessarily reflect the
+expiration date of the domain name registrant's agreement with the
+sponsoring registrar.  Users may consult the sponsoring registrar's
+Whois database to view the registrar's reported date of expiration
+automated except as reasonably necessary to register domain names or
+assist persons in obtaining information about or related to a domain name
+advertising or solicitations via e-mail, telephone, or facsimile; or
+Whois database except as reasonably necessary to register domain names
+Domain Name: foxmarketing.cc
+Registrar WHOIS Server: whois.godaddy.com
+Registrar URL: https://www.godaddy.com
+Updated Date: 2024-08-02T15:45:50Z
+Registrar Registration Expiration Date: 2027-08-02T15:45:50Z
+Registrar: GoDaddy.com, LLC
+Registrar IANA ID: 146
+Registrar Abuse Contact Email: abuse@godaddy.com
+Registrar Abuse Contact Phone: +1.4806242505
+Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+Domain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited
+Domain Status: clientRenewProhibited https://icann.org/epp#clientRenewProhibited
+
+===== WHOIS: privatesever.com =====
+   Domain Name: PRIVATESEVER.COM
+   Registrar WHOIS Server: whois.spaceship.com
+   Registrar URL: http://www.spaceship.com
+   Updated Date: 2025-05-14T11:12:33Z
+   Registry Expiry Date: 2026-08-28T15:19:08Z
+   Registrar: Spaceship, Inc.
+   Registrar IANA ID: 3862
+   Registrar Abuse Contact Email: abuse@spaceship.com
+   Registrar Abuse Contact Phone: +1.9854014545
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: NS10.PRIVATESEVER.COM
+   Name Server: NS9.PRIVATESEVER.COM
+   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+>>> Last update of whois database: 2026-04-11T14:17:40Z <<<
+For more information on Whois status codes, please visit https://icann.org/epp
+NOTICE: The expiration date displayed in this record is the date the
+registrar's sponsorship of the domain name registration in the registry is
+currently set to expire. This date does not necessarily reflect the expiration
+date of the domain name registrant's agreement with the sponsoring
+registrar.  Users may consult the sponsoring registrar's Whois database to
+view the registrar's reported date of expiration for this registration.
+automated except as reasonably necessary to register domain names or
+about or related to a domain name registration record. VeriSign does not
+unsolicited, commercial advertising or solicitations via e-mail, telephone,
+domain names or modify existing registrations. VeriSign reserves the right
+Registrars.
+
+===== SPF SECONDARY IPs =====
+--- 144.217.76.53 ---
+ns542241.ip-144-217-76.net.
+--- 212.8.242.106 ---
+212-8-242-106.hosted-by-worldstream.net.
+--- 194.88.106.241 ---
+194-88-106-241.hosted-by-worldstream.net.
+--- 194.88.106.242 ---
+194-88-106-242.hosted-by-worldstream.net.
+--- 194.88.106.243 ---
+194-88-106-243.hosted-by-worldstream.net.

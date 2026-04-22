@@ -1,0 +1,36 @@
+===== NEW IPs from subdomain expansion =====
+
+--- 51.161.209.34 ---
+win.pvtdomain.com.
+Content-Type: text/html; charset=us-ascii
+Server: Microsoft-HTTPAPI/2.0
+
+--- 51.89.192.109 ---
+wp.pvtdomain.com.
+Server: Apache
+Content-Type: text/html
+
+--- 149.102.136.18 ---
+mm.mojaz.org.
+Server: Apache
+Content-Type: text/html
+
+--- 162.215.231.72 ---
+162-215-231-72.unifiedlayer.com.
+
+--- 185.177.125.110 ---
+185-177-125-110.hosted-by-worldstream.net.
+
+--- 185.177.125.127 ---
+185-177-125-127.hosted-by-worldstream.net.
+Server: nginx/1.26.3
+Content-Type: text/html
+Location: https://cheap-backlink-service.com/
+
+===== pvtdomain.com — full site content =====
+
+===== privatesever.com — full content =====
+<title>Name Servers for Domains</title>
+<h1 align="center">Your Best Web Hosting Services Provider</h1>
+
+===== pvtdomain.com — Wayback/Archive snapshots =====

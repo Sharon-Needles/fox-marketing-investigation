@@ -1,0 +1,72 @@
+================================================================
+OPERATOR IDENTITY — LAHORE, PAKISTAN
+================================================================
+DATE: 2026-04-11
+SOURCE: Archive.org (bestusaleads.com snapshots) + pvtdomain.com live scrape
+
+================================================================
+PVTDOMAIN.COM — PHYSICAL ADDRESS (CONFIRMED)
+================================================================
+Company Name : PVTDOMAIN (brand: pvtdomain.com)
+Address      : PL-20 Siddiq Trade Center, Gulberg III, Lahore, Pakistan
+Landline     : +92 42 35781666  (Lahore area code 042)
+Cell 1       : +92 312 4188424
+Cell 2       : +92 336 4475528
+Email        : sales@pvtdomain.com
+
+Source: https://pvtdomain.com/contact-us (live, scraped 2026-04-11)
+
+================================================================
+BESTUSALEADS.COM — CONTACT NUMBERS FOUND
+================================================================
+Pakistan Mobile : +92 347 0592035  (displayed as 0347-0592035)
+Email           : info@bestusaleads.com
+HR Email        : hr@bestusaleads.com
+Jobs Email      : jobs@bestusaleads.com
+US VoIP #1      : +1 314-834-4425  (St. Louis, MO area code — VoIP)
+US VoIP #2      : +1 314-763-3511  (St. Louis, MO area code — VoIP)
+Developer       : Planet of Experts
+
+Source: https://web.archive.org/web/20230925190259/https://bestusaleads.com/about-us/
+        https://web.archive.org/web/20211216014707/https://www.bestusaleads.com/
+
+================================================================
+FOXMARKETING.CC — DEVELOPER
+================================================================
+Developer  : InfiniteeTech (infiniteetech.com)
+Contact    : hello@infiniteetech.com, support@infiniteetech.com
+NS Records : NS19.PRIVATESEVER.COM, NS20.PRIVATESEVER.COM  ← SAME AS FOXMARKETING.CC!
+
+CRITICAL: infiniteetech.com uses privatesever.com nameservers — 
+this developer is PART OF THE SAME OPERATOR NETWORK.
+
+================================================================
+OPERATOR PROFILE — SUMMARY
+================================================================
+The operator runs a Pakistan-based call center in Lahore targeting
+US insurance consumers. They operate under multiple brand names:
+
+  - bestusaleads.com       (legacy brand, still live)
+  - foxmarketing.cc        (active brand, launched Aug 2024)
+  - pvtdomain.com          (their web hosting subsidiary — PAKISTAN focus)
+  - privatesever.com       (their nameserver infrastructure)
+  - infiniteetech.com      (their IT/development company)
+  - kb.pvtdomain.com       (WordPress knowledge base)
+
+Physical location confirmed: Lahore, Pakistan (Gulberg III business district)
+Country code: +92 (Pakistan)
+
+US numbers are VoIP (St. Louis, MO 314) used for telemarketing to US consumers.
+The foxmarketing.cc site advertises "dedicated offshore team" — confirming offshore
+(Pakistan) call center operating into USA/Canada/UK/Australia.
+
+================================================================
+OPERATOR USERNAME: myteka
+================================================================
+WordPress slug  : myteka (kb.pvtdomain.com — confirmed)
+Display name    : "Domain Hoster"
+Facebook        : facebook.com/myteka (200 OK)
+Instagram       : instagram.com/myteka (200 OK)
+Telegram        : t.me/myteka (200 OK)
+Reddit          : reddit.com/user/myteka (200 OK)
+LinkedIn        : foxxmarketing company page (linkedin.com/company/foxxmarketing)

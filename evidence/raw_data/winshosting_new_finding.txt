@@ -1,0 +1,67 @@
+================================================================
+NEW FINDING: winshosting.com — SAME OPERATOR
+================================================================
+DATE DISCOVERED: 2026-04-11
+METHOD: Gravatar hash inversion (MD5 email crack)
+
+================================================================
+THE CRACK
+================================================================
+WordPress REST API (kb.pvtdomain.com/wp-json/wp/v2/users/1)
+returned Gravatar hash for user "myteka":
+  Hash: 92d8fd65b68ad6dd21636f096558c646
+
+This hash is MD5(email_address) per Gravatar spec.
+
+Gravatar profile at gravatar.com/92d8fd65b68ad6dd21636f096558c646
+showed:
+  preferredUsername: winshost
+  displayName: winshost
+  profileUrl: https://gravatar.com/winshost
+
+Reddit account "WinsHost" (created Oct 2016) was found posting
+spam links to www.winshosting.com — a Pakistani web hosting
+company branded "WinsHosting - Name of Reliability Since 2008"
+
+Testing email candidates against the MD5 hash:
+  md5("sales@winshosting.com") = 92d8fd65b68ad6dd21636f096558c646 ✓ MATCH
+
+================================================================
+WINSHOSTING.COM CONTACT INFO (from their own website, Apr 2026)
+================================================================
+Company   : WinsHosting
+Website   : www.winshosting.com
+Address   : PL 20 Siddiq Trade Centre, Gulberg, Lahore, Punjab, Pakistan
+Address 2 : Office No.107, Sajjad Center, H3 Block, Johar Town, Lahore
+Phone     : +92 42 35781666
+Email     : sales@winshosting.com
+Server IP : 23.82.136.221
+
+================================================================
+WHY THIS IS SIGNIFICANT
+================================================================
+The WinsHosting address and phone are IDENTICAL to those on:
+  - pvtdomain.com (PL-20 Siddiq Trade Center, Gulberg III, Lahore)
+  - Phone +92 42 35781666 appears on pvtdomain, foxmarketing, winshosting
+
+This means the operator "myteka" runs at minimum FOUR brands:
+  1. bestusaleads.com    — US telemarketing (legacy, ~2013+)
+  2. foxmarketing.cc     — US telemarketing (active, 2024+)
+  3. pvtdomain.com       — Web hosting reseller
+  4. winshosting.com     — Web hosting brand (operating since 2008)
+
+All operated from the same physical address in Lahore, Pakistan.
+
+================================================================
+CHAIN OF EVIDENCE
+================================================================
+1. kb.pvtdomain.com WP API → Gravatar hash 92d8fd65b68ad6dd21636f096558c646
+2. Gravatar hash → Gravatar profile username "winshost"
+3. Reddit "WinsHost" account → spam links to winshosting.com
+4. MD5 crack → sales@winshosting.com
+5. WinsHosting.com → identical address + phone as pvtdomain/foxmarketing
+6. Confirms myteka = winshost = operator of all brands
+
+================================================================
+END OF FINDING
+================================================================

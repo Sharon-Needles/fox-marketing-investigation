@@ -1,0 +1,32 @@
+===== holehe: info@foxmarketing.cc =====
+Twitter : @palenath
+Github : https://github.com/megadose/holehe
+For BTC Donations : 1FHDM49QfZX6pJmhjLE5tB2K6CaTLMZpXZ
+Error occurred while fetching CSRF token: Endpoint not found
+[H[J
+**************************
+   info@foxmarketing.cc
+**************************
+
+[+] Email used, [-] Email not used, [x] Rate limit, [!] Error
+123 websites checked in 15.16 seconds
+Twitter : @palenath
+Github : https://github.com/megadose/holehe
+For BTC Donations : 1FHDM49QfZX6pJmhjLE5tB2K6CaTLMZpXZ
+
+===== holehe: sales@privatesever.com (SOA contact) =====
+Twitter : @palenath
+Github : https://github.com/megadose/holehe
+For BTC Donations : 1FHDM49QfZX6pJmhjLE5tB2K6CaTLMZpXZ
+Error occurred while fetching CSRF token: Endpoint not found
+[H[J
+****************************
+   sales@privatesever.com
+****************************
+[+] archive.org
+
+[+] Email used, [-] Email not used, [x] Rate limit, [!] Error
+123 websites checked in 12.32 seconds
+Twitter : @palenath
+Github : https://github.com/megadose/holehe
+For BTC Donations : 1FHDM49QfZX6pJmhjLE5tB2K6CaTLMZpXZ
