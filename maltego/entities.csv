@@ -50,3 +50,26 @@ IPv4Address,41.248.145.181,Morocco Rabat [n7] — has winshosting.com credential
 IPv4Address,41.248.133.202,Morocco Tangier [n5] — leaddev29@gmail.com Telegram credential
 IPv4Address,105.159.229.221,Morocco Casablanca — has americoagent.com credentials
 Website,americoagent.com,Americo life insurance agent portal — victim account accessed April 20 2026
+Website,islamabadwebhosting.com,Operator's Pakistan hosting brand — in Slow-dom Feb 2026 infostealer
+Website,webhostinglahore.com,Operator's Lahore hosting brand — in Slow-dom Feb 2026
+Website,ksahosting.com,Operator's Saudi Arabia hosting brand — browsed by 2 SA infostealer devices
+Website,hostinaustralia.com,Operator's Australia-branded hosting — in Slow-dom Feb 2026
+Website,hostinturkey.com,Operator's Turkey-branded hosting
+Website,hostingbangla.com,Operator's Bangladesh-branded hosting
+Website,malaysianhost.com,Operator's Malaysia-branded hosting
+Website,serverslot.com,Operator's generic hosting brand
+Website,vpsserveruae.com,Operator's UAE VPS brand
+Website,argentinavpsserver.com,Operator's Argentina VPS brand
+Website,egyptvpsserver.com,Operator's Egypt VPS brand
+Website,hongkongvpsserver.com,Operator's HK VPS brand
+Website,pkniccard.pk,Pakistan national ID card/domain services — hosted on operator infrastructure — Lahore
+IPv4Address,89.38.98.88,WorldStream NL — privatesever.com da/da1/da2/da100/da200 nameserver IPs
+IPv4Address,185.177.125.110,WorldStream NL — ns19/ns20.privatesever.com + mm1/mm2 (mail)
+IPv4Address,45.14.135.55,WorldStream NL — ns21/ns22.privatesever.com + wp.privatesever.com
+IPv4Address,89.39.104.95,WorldStream NL — ns5/ns7.privatesever.com
+IPv4Address,89.39.104.97,WorldStream NL — ns6/ns8.privatesever.com
+IPv4Address,51.68.204.165,UK provider (SoftLayer?) — ns21/ns22.privatesever.com secondary
+IPv4Address,89.39.104.94,WorldStream NL — win.privatesever.com
+IPv4Address,144.217.76.53,OVHcloud — ns9/ns10.privatesever.com + cp.pvtdomain.com
+IPv4Address,41.207.10.128,Côte d'Ivoire device [CI] — browsed WorldStream IP 89.38.98.88 (privatesever hosted server)
+IPv4Address,203.81.89.135,Myanmar device [MM] — browsed ns9.privatesever.com-hosted domains (2023)

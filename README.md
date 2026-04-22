@@ -139,12 +139,42 @@ See [`reports/ABUSE_REPORT_TEMPLATE.txt`](reports/ABUSE_REPORT_TEMPLATE.txt) for
 
 ---
 
-## Stage 5 Searches (IntelX credits reset 2026-04-23)
+## Stage 5 Findings (2026-04-22)
 
-- `Muhammad Umair` — find additional breach exposure under real name
-- `verify@privatesever.com` — new email not yet searched
-- `+92 313 8884422` — new phone not yet searched  
-- `Sajjad Center Johar Town` — address not yet searched
+### Global Hosting Empire — 1,000+ Domains
+Reverse NS lookup on `ns9/ns10/ns19/ns20.privatesever.com` revealed Muhammad Umair operates a **global web hosting reseller business** serving 1,000+ customer domains across 8+ server IPs (OVHcloud + WorldStream NL):
+
+**Operator-owned hosting brands:**
+- `islamabadwebhosting.com`, `webhostinglahore.com`, `pkniccard.pk` — Pakistan
+- `ksahosting.com` — Saudi Arabia  
+- `hostinaustralia.com`, `hostinturkey.com`, `hostingbangla.com`, `malaysianhost.com` — international
+- `argentinavpsserver.com`, `egyptvpsserver.com`, `hongkongvpsserver.com`, `vpsserveruae.com`, `serverslot.com` — country VPS brands
+
+All of these brands' domains appear in the same Feb 2026 Slow-dom infostealer campaigns targeting the operator's infrastructure.
+
+**Server IPs (WorldStream NL):** 89.38.98.88, 185.177.125.110, 45.14.135.55, 89.39.104.95/97/94, 51.68.204.165  
+**Customer domain lists:** `evidence/raw_data/ns9_customer_domains.txt` (500), `ns19_customer_domains.txt` (500)
+
+### New Infostealer Activity
+- `USWEOPSJPWGX.rar` (Feb 7, 2026) and `d7PMGSPNFMGN.rar` (Feb 6, 2026): Two additional Slow-dom archives targeting `islamabadwebhosting.com`, `ksahosting.com`, `hostinaustralia.com`
+- Myanmar device `203.81.89.135` browsed ns9-hosted domains (2023)
+- Côte d'Ivoire device `41.207.10.128` accessed WorldStream IP directly
+- Two Saudi Arabia infostealer devices browsed `ksahosting.com` (Dec 2025, Apr 2025)
+- `leaddev29@gmail.com` has its own infostealer log (`leaddev29@gmail.com.rar`) — Morocco Tangier actor's own device was compromised
+
+### pkniccard.pk — Identity Infrastructure Concern
+Pakistan national ID card domain-registration service hosted on Muhammad Umair's infrastructure. Claims to be "located in Lahore" — consistent with operator's business address.
+
+---
+
+## Stage 6 Searches (IntelX credits reset 2026-04-24)
+
+- `worldstream.nl` + operator IP ranges — more WorldStream-hosted infrastructure
+- `pkniccard.pk` contact — identity documents on fraud operator's servers?
+- `leaddev29` — deeper Morocco actor pivot (their own device was compromised)
+- `203.81.89.135` (Myanmar) — other operator domains browsed
+- `israelvpsserver.com`, `southkoreavpsserver.com` — remaining hosting brands
+- WorldStream NL abuse: abuse@worldstream.nl (IPs 89.38.98.88, 185.177.125.110, 45.14.135.55, 89.39.104.95/97/94)
 
 ---
 

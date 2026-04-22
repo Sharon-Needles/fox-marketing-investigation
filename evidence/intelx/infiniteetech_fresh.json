@@ -1,0 +1,57 @@
+[
+  {
+    "name": "PK[EE0037DA55DEE82BF68F6003B7AC8373][30-05-2025-18_13_26].rar/Edge/Default/History.txt",
+    "bucket": "leaks.logs",
+    "date": "2025-06-19T10:34:07.813655Z",
+    "size": 1727155,
+    "storageid": "c304cf2e5bd6930acbed3f6924e3d9585f0a85b655f98588be4c158de67a53328c6b8f857d978688dac2b684b065708e55e7ac5453a2fed1423d280da3d47f78",
+    "systemid": "e157ad07-c91c-499c-8209-4305b278ce22",
+    "keyid": "",
+    "type": 1,
+    "media": 24
+  },
+  {
+    "name": "[PK]182.188.88.225[bigmoney].zip/Edge/Default/History.txt",
+    "bucket": "leaks.logs",
+    "date": "2025-05-30T15:13:14Z",
+    "size": 1698039,
+    "storageid": "b5a274fe7c454738d666f4a2c194f8bb6815f2556158b96f3e760d07c2aec9b29abc6d008cee1e07b76182a3f10f436d266b67c75d2d17fa4b0c76fbd464c81d",
+    "systemid": "85ad6b8a-f1cc-49ed-8149-df974c7ea781",
+    "keyid": "",
+    "type": 1,
+    "media": 24
+  },
+  {
+    "name": "domains-detailed_20250207/domains-detailed_20250207_15.csv [Part 10 of 257]",
+    "bucket": "dns",
+    "date": "2025-02-07T12:03:04.198152Z",
+    "size": 4194264,
+    "storageid": "39d7c058d60ce6c0623a3e8f9ff3faabb2458e016e1d5383a89f8af89ab50a9fa531de3680ec65d90ff7acbb3885dec3db32138afff1835bbc36d2ed793ae65a",
+    "systemid": "a245fde2-5b1a-4f83-9269-aa13cc83386a",
+    "keyid": "",
+    "type": 1,
+    "media": 32
+  },
+  {
+    "name": "com.zone.48349/com.zone.48349.txt_2.txt [Part 752 of 2049]",
+    "bucket": "leaks.private.general",
+    "date": "2023-06-30T21:17:04.452982Z",
+    "size": 4194275,
+    "storageid": "0ad5541c3de96f0af4355425279f64f4ffda3e616fbf329a49920d6abb2e702436b5bdcee609f748061fd64ad1ef010d53183095e12a2f29833af21d2ec2d4a7",
+    "systemid": "d9247d5f-659a-4a11-a57a-1b9c0f75c8d7",
+    "keyid": "",
+    "type": 1,
+    "media": 24
+  },
+  {
+    "name": "2023-03-05/full-database.csv [Part 12 of 29]",
+    "bucket": "whois",
+    "date": "2023-05-08T12:02:50.120531Z",
+    "size": 4194211,
+    "storageid": "74fc852b226cc25252be1409795f668dd34a127722ccfeae5ba892c4236a2e5cdc076d5a1e3807adc5b145436b623e7288799de85ecaccc16c005e877eea2e83",
+    "systemid": "2166ce46-e04a-49e0-afc3-c6dcdf3d8742",
+    "keyid": "",
+    "type": 1,
+    "media": 32
+  }
+]

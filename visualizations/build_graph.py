@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
 Fox Marketing / Muhammad Umair — Full Network Graph
-Includes: all Stage 4 IntelX findings, real name, Morocco cluster,
-          winshosting.pk, Troy MI actor, infostealer cluster.
-Updated: 2026-04-21
+Stage 5: 500+ customer domains, global hosting empire, new Slow-dom archives,
+          Myanmar/CI/SA device pivots, pkniccard.pk identity services.
+Updated: 2026-04-22
 """
 import subprocess, sys, os, json
 
 DOT = r"""
 digraph FoxMarketingNetwork {
     graph [
-        label="Fox Marketing / Muhammad Umair — Lead Theft Network\nUpdated: 2026-04-21  |  github.com/Sharon-Needles/fox-marketing-investigation",
+        label="Fox Marketing / Muhammad Umair — Lead Theft Network\nUpdated: 2026-04-22  |  github.com/Sharon-Needles/fox-marketing-investigation",
         labelloc=t, fontsize=16, fontname="Helvetica-Bold",
         bgcolor="#0d1117", rankdir=LR, splines=polyline,
         pad=1.0, nodesep=0.5, ranksep=1.4
@@ -88,6 +88,20 @@ digraph FoxMarketingNetwork {
     // ─── AMERICO EVENT ────────────────────────────────────────────────────────
     node [fillcolor="#431407", fontcolor="white", shape=box, fontsize=9]
     americo [label="Americo Life Insurance\naccount.americoagent.com\nUnauthorized login\nApril 20, 2026"]
+
+    // ─── GLOBAL HOSTING EMPIRE (500+ customer domains) ───────────────────────
+    node [fillcolor="#1c2e1c", fontcolor="#86efac", shape=box, fontsize=9]
+    hosting_pk [label="Pakistan Hosting Brands\nwebhostinglahore.com\nislamabadwebhosting.com\npkniccard.pk (ID card services)"]
+    hosting_intl [label="International VPS Brands\nksahosting.com (Saudi)\nhostinaustralia.com\nhostinturkey.com\nhostingbangla.com\nmalaysianhost.com"]
+    hosting_vps [label="Country VPS Resellers\nargentinavpsserver.com\negyptvpsserver.com\nhongkongvpsserver.com\nvpsserveruae.com\nserverslot.com"]
+    hosting_worldstream [label="WorldStream NL\n89.38.98.88 / 89.39.104.95\n89.39.104.97 / 185.177.125.110\n45.14.135.55 / 89.39.104.94\n51.68.204.165 (UK)\n500+ domains hosted"]
+
+    // ─── NEW INFOSTEALER ARCHIVES ─────────────────────────────────────────────
+    node [fillcolor="#1a2e1a", fontcolor="#6ee7b7", shape=box, fontsize=9]
+    slowdom2 [label="Slow-dom Feb 2026 (NEW)\nUSWEOPSJPWGX.rar (7-Feb)\nd7PMGSPNFMGN.rar (6-Feb)\nTarget: islamabadwebhosting\nksahosting / hostinaustralia"]
+    myanmar_device [label="Myanmar Device [MM]\n203.81.89.135\nBrowsed ns9.privatesever.com\nhosted domains (2023)"]
+    ivory_coast_device [label="Côte d'Ivoire Device [CI]\n41.207.10.128\nBrowsed 89.38.98.88\n(WorldStream/privatesever server)"]
+    sa_device_ksa [label="Saudi Device [SA]\nNC9MJ0SX03V8S22Y (Dec 2025)\nD8Q0LWIK (Apr 2025)\nBrowsed ksahosting.com"]
 
     // ─── THIRD PARTIES ────────────────────────────────────────────────────────
     node [fillcolor="#374151", fontcolor="#d1d5db", shape=box, fontsize=9]
@@ -178,6 +192,24 @@ digraph FoxMarketingNetwork {
     edge [color="#f87171", fontcolor="#f87171"]
     troy -> americo [label="unauthorized login\nApril 20 2026\nWindows 11 / Chrome"]
     foxmarketing -> troy [label="sold leads to\n(alleged)"]
+
+    // ─── EDGES: GLOBAL HOSTING EMPIRE ────────────────────────────────────────
+    edge [color="#86efac", fontcolor="#86efac"]
+    suspect -> hosting_pk [label="operates\n500+ customer domains"]
+    suspect -> hosting_intl [label="operates"]
+    suspect -> hosting_vps [label="operates"]
+    privatesever -> hosting_worldstream [label="ns9-22\nprivatesever.com\nmulti-server"]
+    hosting_pk -> hosting_worldstream [label="hosted on"]
+    hosting_intl -> hosting_worldstream [label="hosted on"]
+    hosting_vps -> hosting_worldstream [label="hosted on"]
+
+    // ─── EDGES: NEW INFOSTEALER ───────────────────────────────────────────────
+    edge [color="#6ee7b7", fontcolor="#6ee7b7"]
+    slowdom2 -> hosting_pk [label="domains tracked\nFeb 2026"]
+    slowdom2 -> hosting_intl [label="domains tracked"]
+    myanmar_device -> hosting_worldstream [label="browsed hosted\ndomains (2023)"]
+    ivory_coast_device -> hosting_worldstream [label="browsed server\ndirectly"]
+    sa_device_ksa -> hosting_intl [label="browsed ksahosting\n2024-2025"]
 }
 """
 
